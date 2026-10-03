@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  CANForge — Automotive CAN Bus Simulator, Analyzer & Diagnostics Laboratory
+  Copyright © 2026 Parsa Fathi
+  SPDX-License-Identifier: Apache-2.0
+  Original backend/client communication diagram of the CANForge project.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1420 880" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title>CANForge backend and client communication</title>
+
+  <rect width="1420" height="880" fill="#11151c"/>
+  <text x="44" y="56" font-size="25" font-weight="700" fill="#e6edf3">Backend ↔ Client Communication</text>
+  <text x="44" y="82" font-size="14" fill="#8b98a5">REST for control and queries · WebSocket for live streams · resilient by design</text>
+
+  <!-- actor headers -->
+  <rect x="120" y="112" width="300" height="52" rx="10" fill="#24303d" stroke="#39c5cf"/>
+  <text x="270" y="144" font-size="16" font-weight="700" fill="#e6edf3" text-anchor="middle">CLIENTS</text>
+  <rect x="1000" y="112" width="300" height="52" rx="10" fill="#24303d" stroke="#f5a623"/>
+  <text x="1150" y="144" font-size="16" font-weight="700" fill="#e6edf3" text-anchor="middle">FASTAPI BACKEND · :8000</text>
+
+  <!-- ================= REST SECTION ================= -->
+  <g>
+    <rect x="44" y="184" width="1332" height="200" rx="12" fill="#161c24" stroke="#2a3340"/>
+    <text x="64" y="214" font-size="13" font-weight="700" fill="#39c5cf" letter-spacing="1.2">REST · /api/v1 (JSON, validated by pydantic)</text>
+
+    <rect x="64" y="230" width="410" height="134" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="82" y="254" font-size="13" font-weight="700" fill="#e6edf3">Queries (GET)</text>
+    <text x="82" y="276" font-size="12" fill="#8b98a5">/health · /buses · /ecus · /config</text>
+    <text x="82" y="295" font-size="12" fill="#8b98a5">/frames?limit=1..1000&amp;can_id&amp;direction</text>
+    <text x="82" y="314" font-size="12" fill="#8b98a5">/signals · /statistics · /logs</text>
+    <text x="82" y="333" font-size="12" fill="#8b98a5">/logs/export?format=json|csv|txt</text>
+    <text x="82" y="352" font-size="12" fill="#8b98a5">/docs · /redoc (auto-generated)</text>
+
+    <rect x="496" y="230" width="410" height="134" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="514" y="254" font-size="13" font-weight="700" fill="#e6edf3">Control (POST)</text>
+    <text x="514" y="276" font-size="12" fill="#8b98a5">/simulation/start {preset} · /stop</text>
+    <text x="514" y="295" font-size="12" fill="#8b98a5">/simulation/replay {source, speed 0.1–10}</text>
+    <text x="514" y="314" font-size="12" fill="#8b98a5">/simulation/replay/control {pause|resume|stop}</text>
+    <text x="514" y="333" font-size="12" fill="#8b98a5">/frames {inject: can_id, dlc, data[0–255]}</text>
+    <text x="514" y="352" font-size="12" fill="#8b98a5">/signals/decode {can_id, data}</text>
+
+    <rect x="928" y="230" width="428" height="134" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="946" y="254" font-size="13" font-weight="700" fill="#e6edf3">Diagnostics (POST, simulated!)</text>
+    <text x="946" y="276" font-size="12" fill="#8b98a5">/diagnostics/read {ecu, service: identify|</text>
+    <text x="946" y="295" font-size="12" fill="#8b98a5">  read_data|read_dtc, did} · /clear {ecu}</text>
+    <text x="946" y="314" font-size="12" fill="#8b98a5">synthetic DTCs start with CF · VINs with CFSIM</text>
+    <text x="946" y="333" font-size="12" fill="#8b98a5">errors: 422 validation · 400 semantic · 409 conflict</text>
+    <text x="946" y="352" font-size="12" fill="#8b98a5">CORS: localhost origins · bound to 127.0.0.1</text>
+  </g>
+
+  <!-- ================= WEBSOCKET SECTION ================= -->
+  <g>
+    <rect x="44" y="400" width="1332" height="288" rx="12" fill="#161c24" stroke="#2a3340"/>
+    <text x="64" y="430" font-size="13" font-weight="700" fill="#3fb950" letter-spacing="1.2">WEBSOCKET · /ws — live stream protocol</text>
+
+    <!-- client -> server: subscribe -->
+    <line x1="420" y1="452" x2="1000" y2="452" stroke="#8b98a5" stroke-width="2" marker-end="url(#grey)"/>
+    <text x="440" y="444" font-size="12.5" fill="#c9d5e1">1 · {"type":"subscribe","channels":["frames","statistics","ecu_status"]}</text>
+    <line x1="420" y1="486" x2="1000" y2="486" stroke="#8b98a5" stroke-width="2" marker-end="url(#grey)"/>
+    <text x="440" y="478" font-size="12.5" fill="#c9d5e1">2 · {"type":"ping"} → {"type":"pong"} · {"type":"unsubscribe","channels":[…]}</text>
+
+    <!-- server -> client channels -->
+    <line x1="1000" y1="524" x2="420" y2="524" stroke="#3fb950" stroke-width="2" marker-end="url(#green)"/>
+    <text x="440" y="516" font-size="12.5" fill="#c9d5e1">3 · {"channel":"frames","data":[FRAME,…]} — batched every 100 ms, ≤ 100 frames (drop-oldest)</text>
+    <line x1="1000" y1="558" x2="420" y2="558" stroke="#3fb950" stroke-width="2" marker-end="url(#green)"/>
+    <text x="440" y="550" font-size="12.5" fill="#c9d5e1">4 · {"channel":"statistics","data":{…}} — every 1 s (fps · bytes/s · utilization · history)</text>
+    <line x1="1000" y1="592" x2="420" y2="592" stroke="#3fb950" stroke-width="2" marker-end="url(#green)"/>
+    <text x="440" y="584" font-size="12.5" fill="#c9d5e1">5 · {"channel":"ecu_status","data":[…]} — every 1 s (online · tx/rx counters)</text>
+    <line x1="1000" y1="626" x2="420" y2="626" stroke="#3fb950" stroke-width="2" marker-end="url(#green)"/>
+    <text x="440" y="618" font-size="12.5" fill="#c9d5e1">6 · {"channel":"status","data":{connected, engine_mode, simulation_running}} — on connect + on change</text>
+
+    <rect x="64" y="644" width="1292" height="32" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="82" y="665" font-size="12.5" fill="#c9d5e1">FRAME = {can_id, can_id_hex, extended, dlc, data[], data_hex, timestamp, channel, direction, flags{rtr, error}}</text>
+  </g>
+
+  <!-- ================= RESILIENCE SECTION ================= -->
+  <g>
+    <rect x="44" y="704" width="1332" height="112" rx="12" fill="#161c24" stroke="#2a3340"/>
+    <text x="64" y="732" font-size="13" font-weight="700" fill="#f5a623" letter-spacing="1.2">RESILIENCE &amp; DEGRADATION</text>
+    <rect x="64" y="746" width="424" height="56" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="82" y="768" font-size="12.5" font-weight="600" fill="#e6edf3">Client reconnect</text>
+    <text x="82" y="786" font-size="12" fill="#8b98a5">exponential backoff 0.5 s → 15 s, auto-resubscribe</text>
+    <rect x="512" y="746" width="424" height="56" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="530" y="768" font-size="12.5" font-weight="600" fill="#e6edf3">Slow consumers</text>
+    <text x="530" y="786" font-size="12" fill="#8b98a5">server drops oldest frames per subscriber, never blocks</text>
+    <rect x="960" y="746" width="396" height="56" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="978" y="768" font-size="12.5" font-weight="600" fill="#e6edf3">Backend unreachable</text>
+    <text x="978" y="786" font-size="12" fill="#8b98a5">deterministic demo mode (amber DEMO badge, no random data)</text>
+  </g>
+
+  <!-- footer -->
+  <text x="44" y="852" font-size="12.5" fill="#8b98a5">CANForge · Automotive CAN Bus Simulator, Analyzer &amp; Diagnostics Laboratory · Copyright © 2026 Parsa Fathi · Apache-2.0</text>
+
+  <defs>
+    <marker id="grey" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L8,4.5 L0,9 z" fill="#8b98a5"/>
+    </marker>
+    <marker id="green" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L8,4.5 L0,9 z" fill="#3fb950"/>
+    </marker>
+  </defs>
+</svg>

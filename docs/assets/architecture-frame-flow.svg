@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  CANForge — Automotive CAN Bus Simulator, Analyzer & Diagnostics Laboratory
+  Copyright © 2026 Parsa Fathi
+  SPDX-License-Identifier: Apache-2.0
+  Original CAN frame data-flow diagram of the CANForge project.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1420 640" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title>CANForge CAN frame data flow</title>
+
+  <rect width="1420" height="640" fill="#11151c"/>
+  <text x="44" y="56" font-size="25" font-weight="700" fill="#e6edf3">CAN Frame Data Flow</text>
+  <text x="44" y="82" font-size="14" fill="#8b98a5">One frame's journey: virtual ECU → C++ engine → ctypes bridge → backend → client, fully deterministic</text>
+
+  <!-- ================= STAGE 1: VIRTUAL ECU ================= -->
+  <g>
+    <rect x="44" y="120" width="248" height="300" rx="12" fill="#161c24" stroke="#2a3340"/>
+    <text x="64" y="150" font-size="13" font-weight="700" fill="#f5a623" letter-spacing="1.2">1 · VIRTUAL ECU</text>
+    <rect x="64" y="166" width="208" height="72" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="78" y="190" font-size="13" font-weight="600" fill="#e6edf3">Periodic message spec</text>
+    <text x="78" y="210" font-size="12" fill="#8b98a5">can_id · dlc · period_ms · pattern</text>
+    <text x="78" y="227" font-size="12" fill="#8b98a5">e.g. 0x100, 8 B, 10 ms, rpm_sweep</text>
+    <rect x="64" y="250" width="208" height="88" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="78" y="274" font-size="13" font-weight="600" fill="#e6edf3">Payload pattern engine</text>
+    <text x="78" y="294" font-size="12" fill="#8b98a5">counter · rpm_sweep · toggle</text>
+    <text x="78" y="311" font-size="12" fill="#8b98a5">speed_profile — pure f(t, seq)</text>
+    <text x="78" y="328" font-size="12" fill="#8b98a5">half-away-from-zero rounding</text>
+    <rect x="64" y="350" width="208" height="52" rx="8" fill="#24303d" stroke="#303b48"/>
+    <text x="78" y="372" font-size="12.5" fill="#c9d5e1">Example @ t = 0 s:</text>
+    <text x="78" y="390" font-size="12.5" fill="#c9d5e1">10 27 5A 14 00 … (800 rpm → 2000)</text>
+  </g>
+
+  <line x1="292" y1="270" x2="330" y2="270" stroke="#f5a623" stroke-width="2" marker-end="url(#amber)"/>
+  <text x="296" y="252" font-size="11.5" fill="#f5a623" text-anchor="middle">cf_frame_t</text>
+  <text x="296" y="292" font-size="11" fill="#8b98a5" text-anchor="middle">uptime ns</text>
+
+  <!-- ================= STAGE 2: C++ CAN BUS ================= -->
+  <g>
+    <rect x="334" y="120" width="248" height="300" rx="12" fill="#161c24" stroke="#2a3340"/>
+    <text x="354" y="150" font-size="13" font-weight="700" fill="#f5a623" letter-spacing="1.2">2 · C++ CAN BUS</text>
+    <rect x="354" y="166" width="208" height="56" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="368" y="190" font-size="13" font-weight="600" fill="#e6edf3">Engine tick (10 ms)</text>
+    <text x="368" y="208" font-size="12" fill="#8b98a5">std::jthread or step(now_ms)</text>
+    <rect x="354" y="234" width="208" height="56" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="368" y="258" font-size="13" font-weight="600" fill="#e6edf3">Bus routing + filters</text>
+    <text x="368" y="276" font-size="12" fill="#8b98a5">channel · acceptance set</text>
+    <rect x="354" y="302" width="208" height="100" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="368" y="326" font-size="13" font-weight="600" fill="#e6edf3">Per-frame observers</text>
+    <text x="368" y="346" font-size="12" fill="#8b98a5">statistics window (1 s)</text>
+    <text x="368" y="363" font-size="12" fill="#8b98a5">recorder (JSONL / CSV / TXT)</text>
+    <text x="368" y="380" font-size="12" fill="#8b98a5">user callback (C ABI)</text>
+    <text x="368" y="397" font-size="12" fill="#8b98a5">error counters on reject</text>
+  </g>
+
+  <line x1="582" y1="270" x2="620" y2="270" stroke="#f5a623" stroke-width="2" marker-end="url(#amber)"/>
+  <text x="601" y="252" font-size="11.5" fill="#f5a623" text-anchor="middle">callback</text>
+  <text x="601" y="292" font-size="11" fill="#8b98a5" text-anchor="middle">frame + bus</text>
+
+  <!-- ================= STAGE 3: CTYPES BRIDGE ================= -->
+  <g>
+    <rect x="624" y="120" width="248" height="300" rx="12" fill="#161c24" stroke="#2a3340"/>
+    <text x="644" y="150" font-size="13" font-weight="700" fill="#f5a623" letter-spacing="1.2">3 · CTYPES BRIDGE</text>
+    <rect x="644" y="166" width="208" height="72" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="658" y="190" font-size="13" font-weight="600" fill="#e6edf3">Frame callback</text>
+    <text x="658" y="210" font-size="12" fill="#8b98a5">engine thread → Python,</text>
+    <text x="658" y="227" font-size="12" fill="#8b98a5">serialized under engine lock</text>
+    <rect x="644" y="250" width="208" height="72" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="658" y="274" font-size="13" font-weight="600" fill="#e6edf3">Uptime → epoch mapping</text>
+    <text x="658" y="294" font-size="12" fill="#8b98a5">timestamp_ns (uptime)</text>
+    <text x="658" y="311" font-size="12" fill="#8b98a5">+ epoch base → unix seconds</text>
+    <rect x="644" y="334" width="208" height="68" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="658" y="358" font-size="13" font-weight="600" fill="#e6edf3">Injection overrides</text>
+    <text x="658" y="378" font-size="12" fill="#8b98a5">direction / extended flags</text>
+    <text x="658" y="395" font-size="12" fill="#8b98a5">restored on the C ABI path</text>
+  </g>
+
+  <line x1="872" y1="270" x2="910" y2="270" stroke="#39c5cf" stroke-width="2" marker-end="url(#cyan)"/>
+  <text x="891" y="252" font-size="11.5" fill="#39c5cf" text-anchor="middle">FRAME</text>
+  <text x="891" y="292" font-size="11" fill="#8b98a5" text-anchor="middle">pydantic model</text>
+
+  <!-- ================= STAGE 4: BACKEND ================= -->
+  <g>
+    <rect x="914" y="120" width="248" height="300" rx="12" fill="#161c24" stroke="#2a3340"/>
+    <text x="934" y="150" font-size="13" font-weight="700" fill="#f5a623" letter-spacing="1.2">4 · BACKEND SERVICES</text>
+    <rect x="934" y="166" width="208" height="56" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="948" y="190" font-size="13" font-weight="600" fill="#e6edf3">LogStore ring buffer</text>
+    <text x="948" y="208" font-size="12" fill="#8b98a5">10 000 frames, newest-first</text>
+    <rect x="934" y="234" width="208" height="56" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="948" y="258" font-size="13" font-weight="600" fill="#e6edf3">StatsCollector</text>
+    <text x="948" y="276" font-size="12" fill="#8b98a5">1 s window · history (600 s)</text>
+    <rect x="934" y="302" width="208" height="56" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="948" y="326" font-size="13" font-weight="600" fill="#e6edf3">WS batcher</text>
+    <text x="948" y="344" font-size="12" fill="#8b98a5">every 100 ms · ≤ 100 frames</text>
+    <rect x="934" y="370" width="208" height="32" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="948" y="390" font-size="12.5" fill="#c9d5e1">REST GET /frames + export</text>
+  </g>
+
+  <line x1="1162" y1="270" x2="1200" y2="270" stroke="#39c5cf" stroke-width="2" marker-end="url(#cyan)"/>
+  <text x="1181" y="252" font-size="11.5" fill="#39c5cf" text-anchor="middle">JSON</text>
+  <text x="1181" y="292" font-size="11" fill="#8b98a5" text-anchor="middle">WS / REST</text>
+
+  <!-- ================= STAGE 5: CLIENT ================= -->
+  <g>
+    <rect x="1204" y="120" width="172" height="300" rx="12" fill="#161c24" stroke="#2a3340"/>
+    <text x="1220" y="150" font-size="13" font-weight="700" fill="#f5a623" letter-spacing="1.2">5 · CLIENT</text>
+    <rect x="1220" y="166" width="140" height="64" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="1290" y="190" font-size="13" font-weight="600" fill="#e6edf3" text-anchor="middle">Feed manager</text>
+    <text x="1290" y="208" font-size="12" fill="#8b98a5" text-anchor="middle">store + subscribe</text>
+    <text x="1290" y="224" font-size="12" fill="#8b98a5" text-anchor="middle">reconnect backoff</text>
+    <rect x="1220" y="242" width="140" height="64" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="1290" y="266" font-size="13" font-weight="600" fill="#e6edf3" text-anchor="middle">Live tables</text>
+    <text x="1290" y="284" font-size="12" fill="#8b98a5" text-anchor="middle">monitor · frames</text>
+    <text x="1290" y="300" font-size="12" fill="#8b98a5" text-anchor="middle">charts · statistics</text>
+    <rect x="1220" y="318" width="140" height="84" rx="8" fill="#24303d" stroke="#303b48"/>
+    <text x="1290" y="342" font-size="13" font-weight="600" fill="#e6edf3" text-anchor="middle">DBC decode</text>
+    <text x="1290" y="362" font-size="12" fill="#c9d5e1" text-anchor="middle">physical =</text>
+    <text x="1290" y="378" font-size="12" fill="#c9d5e1" text-anchor="middle">raw × scale + offset</text>
+    <text x="1290" y="394" font-size="12" fill="#c9d5e1" text-anchor="middle">→ signal values</text>
+  </g>
+
+  <!-- integrity note -->
+  <rect x="44" y="446" width="1332" height="120" rx="12" fill="#161c24" stroke="#2a3340"/>
+  <text x="64" y="476" font-size="14" font-weight="700" fill="#e6edf3">Cross-language integrity — the same bytes everywhere</text>
+  <text x="64" y="500" font-size="12.5" fill="#8b98a5">The C++ pattern_dump tool emits reference vectors (examples/fixtures/pattern_vectors.json) for t ∈ {0, 0.5, 1, 2.25, 5} s —</text>
+  <text x="64" y="519" font-size="12.5" fill="#8b98a5">the pure-Python fallback engine and the Dart/Flutter client assert byte-identical payloads against the same fixture,</text>
+  <text x="64" y="538" font-size="12.5" fill="#8b98a5">so a frame decoded in the C++ engine, the Python API and every client renders the same physical signal values.</text>
+  <text x="64" y="558" font-size="12" fill="#8b98a5">Malformed input is rejected at every hop: C validation → pydantic 422 → client-side guardrails.</text>
+
+  <!-- footer -->
+  <text x="44" y="606" font-size="12.5" fill="#8b98a5">CANForge · Automotive CAN Bus Simulator, Analyzer &amp; Diagnostics Laboratory · Copyright © 2026 Parsa Fathi · Apache-2.0</text>
+
+  <defs>
+    <marker id="amber" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L8,4.5 L0,9 z" fill="#f5a623"/>
+    </marker>
+    <marker id="cyan" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L8,4.5 L0,9 z" fill="#39c5cf"/>
+    </marker>
+  </defs>
+</svg>

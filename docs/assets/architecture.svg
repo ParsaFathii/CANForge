@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  CANForge — Automotive CAN Bus Simulator, Analyzer & Diagnostics Laboratory
+  Copyright © 2026 Parsa Fathi
+  SPDX-License-Identifier: Apache-2.0
+  Original architecture diagram of the CANForge project.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title>CANForge system architecture</title>
+
+  <!-- background -->
+  <rect width="1200" height="900" fill="#11151c"/>
+  <text x="48" y="58" font-size="26" font-weight="700" fill="#e6edf3">CANForge — System Architecture</text>
+  <text x="48" y="84" font-size="14" fill="#8b98a5">Educational CAN bus simulation: from a portable C protocol core to web and mobile clients</text>
+
+  <!-- ===================== CLIENTS BAND ===================== -->
+  <g>
+    <rect x="48" y="118" width="1104" height="132" rx="12" fill="#161c24" stroke="#2a3340"/>
+    <text x="72" y="146" font-size="13" font-weight="700" fill="#f5a623" letter-spacing="1.5">CLIENTS</text>
+    <!-- Web -->
+    <rect x="72" y="162" width="330" height="66" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="90" y="188" font-size="15" font-weight="700" fill="#e6edf3">Web Dashboard</text>
+    <text x="90" y="210" font-size="12.5" fill="#8b98a5">TypeScript · React 19 · Vite · Zustand · Recharts</text>
+    <text x="90" y="226" font-size="12.5" fill="#8b98a5">10 pages · live + deterministic demo mode</text>
+    <!-- Flutter -->
+    <rect x="436" y="162" width="330" height="66" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="454" y="188" font-size="15" font-weight="700" fill="#e6edf3">Flutter Client</text>
+    <text x="454" y="210" font-size="12.5" fill="#8b98a5">Dart · Android + desktop targets</text>
+    <text x="454" y="226" font-size="12.5" fill="#8b98a5">9 screens · offline-tolerant API client</text>
+    <!-- Kotlin -->
+    <rect x="800" y="162" width="328" height="66" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="818" y="188" font-size="15" font-weight="700" fill="#e6edf3">Kotlin Android Client</text>
+    <text x="818" y="210" font-size="12.5" fill="#8b98a5">Kotlin · Jetpack Compose · ViewModel + Repository</text>
+    <text x="818" y="226" font-size="12.5" fill="#8b98a5">6 screens · standalone-tested core layer</text>
+  </g>
+
+  <!-- arrow clients <-> backend -->
+  <line x1="600" y1="250" x2="600" y2="292" stroke="#39c5cf" stroke-width="2" marker-end="url(#cyan)"/>
+  <line x1="640" y1="292" x2="640" y2="250" stroke="#39c5cf" stroke-width="2" marker-end="url(#cyan)"/>
+  <text x="662" y="268" font-size="12.5" fill="#39c5cf">REST /api/v1 (JSON) + WebSocket /ws</text>
+  <text x="662" y="285" font-size="12" fill="#8b98a5">reconnect with exponential backoff · demo fallback</text>
+
+  <!-- ===================== PYTHON BACKEND BAND ===================== -->
+  <g>
+    <rect x="48" y="292" width="1104" height="128" rx="12" fill="#161c24" stroke="#2a3340"/>
+    <text x="72" y="320" font-size="13" font-weight="700" fill="#f5a623" letter-spacing="1.5">PYTHON BACKEND · backend/ · Python 3.12</text>
+    <rect x="72" y="336" width="256" height="66" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="90" y="360" font-size="14" font-weight="700" fill="#e6edf3">FastAPI + Pydantic v2</text>
+    <text x="90" y="381" font-size="12.5" fill="#8b98a5">17 REST endpoints, validated</text>
+    <text x="90" y="397" font-size="12.5" fill="#8b98a5">OpenAPI docs at /docs</text>
+    <rect x="352" y="336" width="256" height="66" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="370" y="360" font-size="14" font-weight="700" fill="#e6edf3">WebSocket server</text>
+    <text x="370" y="381" font-size="12.5" fill="#8b98a5">channels: frames · statistics</text>
+    <text x="370" y="397" font-size="12.5" fill="#8b98a5">ecu_status · status (batched)</text>
+    <rect x="632" y="336" width="256" height="66" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="650" y="360" font-size="14" font-weight="700" fill="#e6edf3">Session services</text>
+    <text x="650" y="381" font-size="12.5" fill="#8b98a5">simulation start/stop · replay</text>
+    <text x="650" y="397" font-size="12.5" fill="#8b98a5">speed / pause / resume / stop</text>
+    <rect x="912" y="336" width="216" height="66" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="930" y="360" font-size="14" font-weight="700" fill="#e6edf3">Analytics · analytics/</text>
+    <text x="930" y="381" font-size="12.5" fill="#8b98a5">session reports · anomalies</text>
+    <text x="930" y="397" font-size="12.5" fill="#8b98a5">JSON / CSV / Markdown CLI</text>
+  </g>
+
+  <!-- arrow backend <-> ctypes bridge -->
+  <line x1="600" y1="420" x2="600" y2="462" stroke="#39c5cf" stroke-width="2" marker-end="url(#cyan)"/>
+  <line x1="640" y1="462" x2="640" y2="420" stroke="#39c5cf" stroke-width="2" marker-end="url(#cyan)"/>
+  <text x="662" y="438" font-size="12.5" fill="#39c5cf">engine callbacks · stats snapshots</text>
+  <text x="662" y="455" font-size="12" fill="#8b98a5">frame callbacks marshalled from the engine thread</text>
+
+  <!-- ===================== BRIDGE ROW ===================== -->
+  <g>
+    <rect x="48" y="462" width="620" height="108" rx="12" fill="#161c24" stroke="#2a3340"/>
+    <text x="72" y="490" font-size="13" font-weight="700" fill="#f5a623" letter-spacing="1.5">C++ NATIVE ENGINE · engine/ · C++20</text>
+    <rect x="72" y="504" width="124" height="48" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="134" y="524" font-size="13" font-weight="600" fill="#e6edf3" text-anchor="middle">CanBus +</text>
+    <text x="134" y="541" font-size="13" font-weight="600" fill="#e6edf3" text-anchor="middle">CanChannel</text>
+    <rect x="208" y="504" width="124" height="48" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="270" y="524" font-size="13" font-weight="600" fill="#e6edf3" text-anchor="middle">VirtualECU</text>
+    <text x="270" y="541" font-size="12" fill="#8b98a5" text-anchor="middle">patterns + timers</text>
+    <rect x="344" y="504" width="124" height="48" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="406" y="524" font-size="13" font-weight="600" fill="#e6edf3" text-anchor="middle">Signal codec</text>
+    <text x="406" y="541" font-size="12" fill="#8b98a5" text-anchor="middle">DBC-like decode</text>
+    <rect x="480" y="504" width="84" height="48" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="522" y="524" font-size="13" font-weight="600" fill="#e6edf3" text-anchor="middle">Recorder</text>
+    <text x="522" y="541" font-size="12" fill="#8b98a5" text-anchor="middle">+ replay</text>
+    <rect x="480" y="490" width="0" height="0"/>
+    <rect x="576" y="504" width="70" height="48" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="611" y="524" font-size="13" font-weight="600" fill="#e6edf3" text-anchor="middle">Stats</text>
+    <text x="611" y="541" font-size="12" fill="#8b98a5" text-anchor="middle">1 s window</text>
+    <text x="72" y="566" font-size="12" fill="#8b98a5">deterministic step() for tests · std::jthread ticking · no random data</text>
+  </g>
+
+  <!-- C ABI + ctypes column -->
+  <g>
+    <rect x="700" y="462" width="452" height="108" rx="12" fill="#161c24" stroke="#2a3340"/>
+    <rect x="724" y="486" width="192" height="62" rx="8" fill="#24303d" stroke="#f5a623"/>
+    <text x="820" y="510" font-size="13.5" font-weight="700" fill="#f5a623" text-anchor="middle">C ABI · engine_c.h</text>
+    <text x="820" y="528" font-size="12" fill="#c9d5e1" text-anchor="middle">15 exported functions</text>
+    <text x="820" y="543" font-size="12" fill="#8b98a5" text-anchor="middle">libcanforge_engine.so</text>
+    <line x1="916" y1="517" x2="948" y2="517" stroke="#f5a623" stroke-width="2" marker-end="url(#amber)"/>
+    <rect x="952" y="486" width="176" height="62" rx="8" fill="#24303d" stroke="#f5a623"/>
+    <text x="1040" y="510" font-size="13.5" font-weight="700" fill="#f5a623" text-anchor="middle">ctypes bridge</text>
+    <text x="1040" y="528" font-size="12" fill="#c9d5e1" text-anchor="middle">engine/native.py</text>
+    <text x="1040" y="543" font-size="12" fill="#8b98a5" text-anchor="middle">fallback: pure-Python</text>
+    <text x="724" y="566" font-size="12" fill="#8b98a5">engine mode "native" when the shared library builds — verified identical to C++ tests</text>
+  </g>
+
+  <!-- arrow engine -> C protocol -->
+  <line x1="358" y1="570" x2="358" y2="612" stroke="#f5a623" stroke-width="2" marker-end="url(#amber)"/>
+  <text x="378" y="588" font-size="12.5" fill="#f5a623">builds on the C types: cf_frame_t · CFW codec · filters · ring buffer</text>
+  <text x="378" y="605" font-size="12" fill="#8b98a5">shared test vectors (pattern_vectors.json) keep C++ / Python / Dart byte-identical</text>
+
+  <!-- ===================== C PROTOCOL BAND ===================== -->
+  <g>
+    <rect x="48" y="612" width="1104" height="112" rx="12" fill="#161c24" stroke="#2a3340"/>
+    <text x="72" y="640" font-size="13" font-weight="700" fill="#f5a623" letter-spacing="1.5">C PROTOCOL LAYER · protocol/ · C11 (portable, GUI-independent)</text>
+    <rect x="72" y="656" width="196" height="48" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="170" y="676" font-size="13" font-weight="600" fill="#e6edf3" text-anchor="middle">cf_frame_t</text>
+    <text x="170" y="693" font-size="12" fill="#8b98a5" text-anchor="middle">id · flags · dlc · data[8] · ts</text>
+    <rect x="288" y="656" width="196" height="48" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="386" y="676" font-size="13" font-weight="600" fill="#e6edf3" text-anchor="middle">CFW v1 codec</text>
+    <text x="386" y="693" font-size="12" fill="#8b98a5" text-anchor="middle">24-byte wire + XOR checksum</text>
+    <rect x="504" y="656" width="196" height="48" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="602" y="676" font-size="13" font-weight="600" fill="#e6edf3" text-anchor="middle">Acceptance filters</text>
+    <text x="602" y="693" font-size="12" fill="#8b98a5" text-anchor="middle">id/mask sets · ALL / ANY</text>
+    <rect x="720" y="656" width="196" height="48" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="818" y="676" font-size="13" font-weight="600" fill="#e6edf3" text-anchor="middle">SPSC ring buffer</text>
+    <text x="818" y="693" font-size="12" fill="#8b98a5" text-anchor="middle">C11 atomics, power-of-two</text>
+    <rect x="936" y="656" width="192" height="48" rx="8" fill="#1d242e" stroke="#303b48"/>
+    <text x="1032" y="676" font-size="13" font-weight="600" fill="#e6edf3" text-anchor="middle">Validation</text>
+    <text x="1032" y="693" font-size="12" fill="#8b98a5" text-anchor="middle">id · dlc · flags consistency</text>
+  </g>
+
+  <!-- footer -->
+  <line x1="48" y1="760" x2="1152" y2="760" stroke="#2a3340"/>
+  <text x="48" y="788" font-size="12.5" fill="#8b98a5">Simulation and laboratory use only — CANForge never connects to physical vehicles. Virtual ECUs and diagnostic services are educational simulations.</text>
+  <text x="48" y="810" font-size="12.5" fill="#8b98a5">CANForge · Automotive CAN Bus Simulator, Analyzer &amp; Diagnostics Laboratory · Copyright © 2026 Parsa Fathi · Apache-2.0</text>
+
+  <!-- markers -->
+  <defs>
+    <marker id="cyan" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L8,4.5 L0,9 z" fill="#39c5cf"/>
+    </marker>
+    <marker id="amber" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L8,4.5 L0,9 z" fill="#f5a623"/>
+    </marker>
+  </defs>
+</svg>
