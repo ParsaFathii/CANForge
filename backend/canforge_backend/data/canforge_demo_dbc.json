@@ -1,0 +1,192 @@
+{
+  "format": "canforge-dbc-json",
+  "version": 1,
+  "namespace": "CANForgeDemoVehicle",
+  "description": "Original synthetic signal definitions created for the CANForge demo simulation. Not derived from any real vehicle database.",
+  "messages": [
+    {
+      "can_id": 256,
+      "name": "EngineStatus",
+      "length": 8,
+      "signals": [
+        {
+          "name": "EngineRPM",
+          "start_bit": 0,
+          "bit_length": 16,
+          "byte_order": "intel",
+          "is_signed": false,
+          "scale": 0.25,
+          "offset": 0.0,
+          "minimum": 0.0,
+          "maximum": 8000.0,
+          "unit": "rpm"
+        },
+        {
+          "name": "CoolantTempC",
+          "start_bit": 16,
+          "bit_length": 8,
+          "byte_order": "intel",
+          "is_signed": true,
+          "scale": 1.0,
+          "offset": -40.0,
+          "minimum": -40.0,
+          "maximum": 150.0,
+          "unit": "degC"
+        },
+        {
+          "name": "ThrottlePositionPct",
+          "start_bit": 24,
+          "bit_length": 8,
+          "byte_order": "intel",
+          "is_signed": false,
+          "scale": 0.4,
+          "offset": 0.0,
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "can_id": 512,
+      "name": "TransmissionStatus",
+      "length": 8,
+      "signals": [
+        {
+          "name": "GearPosition",
+          "start_bit": 0,
+          "bit_length": 8,
+          "byte_order": "intel",
+          "is_signed": false,
+          "scale": 1.0,
+          "offset": 0.0,
+          "minimum": 0.0,
+          "maximum": 8.0,
+          "unit": "gear"
+        },
+        {
+          "name": "OutputTorque",
+          "start_bit": 8,
+          "bit_length": 16,
+          "byte_order": "intel",
+          "is_signed": true,
+          "scale": 1.0,
+          "offset": 0.0,
+          "minimum": -500.0,
+          "maximum": 2000.0,
+          "unit": "Nm"
+        },
+        {
+          "name": "ClutchLocked",
+          "start_bit": 24,
+          "bit_length": 1,
+          "byte_order": "intel",
+          "is_signed": false,
+          "scale": 1.0,
+          "offset": 0.0,
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "can_id": 768,
+      "name": "BodyStatus",
+      "length": 8,
+      "signals": [
+        {
+          "name": "DoorFrontLeftOpen",
+          "start_bit": 0,
+          "bit_length": 1,
+          "byte_order": "intel",
+          "is_signed": false,
+          "scale": 1.0,
+          "offset": 0.0,
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "unit": ""
+        },
+        {
+          "name": "DoorFrontRightOpen",
+          "start_bit": 1,
+          "bit_length": 1,
+          "byte_order": "intel",
+          "is_signed": false,
+          "scale": 1.0,
+          "offset": 0.0,
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "unit": ""
+        },
+        {
+          "name": "HeadlightsOn",
+          "start_bit": 8,
+          "bit_length": 1,
+          "byte_order": "intel",
+          "is_signed": false,
+          "scale": 1.0,
+          "offset": 0.0,
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "unit": ""
+        },
+        {
+          "name": "BatteryVoltage",
+          "start_bit": 16,
+          "bit_length": 8,
+          "byte_order": "intel",
+          "is_signed": false,
+          "scale": 0.1,
+          "offset": 0.0,
+          "minimum": 9.0,
+          "maximum": 16.0,
+          "unit": "V"
+        }
+      ]
+    },
+    {
+      "can_id": 1024,
+      "name": "InstrumentCluster",
+      "length": 8,
+      "signals": [
+        {
+          "name": "VehicleSpeed",
+          "start_bit": 0,
+          "bit_length": 16,
+          "byte_order": "intel",
+          "is_signed": false,
+          "scale": 0.01,
+          "offset": 0.0,
+          "minimum": 0.0,
+          "maximum": 300.0,
+          "unit": "km/h"
+        },
+        {
+          "name": "OdometerKm",
+          "start_bit": 16,
+          "bit_length": 32,
+          "byte_order": "intel",
+          "is_signed": false,
+          "scale": 0.1,
+          "offset": 0.0,
+          "minimum": 0.0,
+          "maximum": 2000000.0,
+          "unit": "km"
+        },
+        {
+          "name": "FuelLevelPct",
+          "start_bit": 48,
+          "bit_length": 8,
+          "byte_order": "intel",
+          "is_signed": false,
+          "scale": 0.5,
+          "offset": 0.0,
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "unit": "%"
+        }
+      ]
+    }
+  ]
+}

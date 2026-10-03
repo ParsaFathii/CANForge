@@ -1,0 +1,77 @@
+{
+  "format": "canforge-diagnostics-demo",
+  "version": 1,
+  "description": "Original synthetic diagnostic demo data for the CANForge educational simulator. All DTC codes, part numbers, serials and VINs are invented; VINs start with CFSIM and DTC codes start with CF as required by the project safety rules.",
+  "dynamic_dids": {
+    "EngineECU": {
+      "0x2101": {"signal": "EngineRPM", "can_id": 256, "unit": "rpm"}
+    },
+    "InstrumentClusterECU": {
+      "0x2102": {"signal": "VehicleSpeed", "can_id": 1024, "unit": "km/h"}
+    }
+  },
+  "ecus": {
+    "EngineECU": {
+      "part_number": "CFG-ENG-01",
+      "serial_number": "CF-SIM-0001",
+      "synthetic_vin": "CFSIM2026ENG0001",
+      "supported_dids": ["0xF190", "0xF195", "0xF197"],
+      "dtcs": [
+        {
+          "code": "CF101",
+          "status": "active",
+          "description": "Simulated: coolant temperature above threshold"
+        },
+        {
+          "code": "CF102",
+          "status": "passive",
+          "description": "Simulated: engine idle speed out of expected range"
+        }
+      ]
+    },
+    "TransmissionECU": {
+      "part_number": "CFG-TRX-01",
+      "serial_number": "CF-SIM-0002",
+      "synthetic_vin": "CFSIM2026TRX0001",
+      "supported_dids": ["0xF190", "0xF195", "0xF197"],
+      "dtcs": [
+        {
+          "code": "CF201",
+          "status": "active",
+          "description": "Simulated: gear ratio deviation in second gear"
+        }
+      ]
+    },
+    "BodyECU": {
+      "part_number": "CFG-BDY-01",
+      "serial_number": "CF-SIM-0003",
+      "synthetic_vin": "CFSIM2026BDY0001",
+      "supported_dids": ["0xF190", "0xF195", "0xF197"],
+      "dtcs": [
+        {
+          "code": "CF301",
+          "status": "active",
+          "description": "Simulated: driver door ajar signal stuck low"
+        },
+        {
+          "code": "CF302",
+          "status": "passive",
+          "description": "Simulated: interior light circuit intermittent open"
+        }
+      ]
+    },
+    "InstrumentClusterECU": {
+      "part_number": "CFG-ICL-01",
+      "serial_number": "CF-SIM-0004",
+      "synthetic_vin": "CFSIM2026ICL0001",
+      "supported_dids": ["0xF190", "0xF195", "0xF197"],
+      "dtcs": [
+        {
+          "code": "CF401",
+          "status": "passive",
+          "description": "Simulated: fuel level sensor reading implausible"
+        }
+      ]
+    }
+  }
+}

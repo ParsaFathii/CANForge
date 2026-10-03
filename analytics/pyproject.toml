@@ -1,0 +1,41 @@
+# CANForge — Automotive CAN Bus Simulator, Analyzer & Diagnostics Laboratory
+# Copyright © 2026 Parsa Fathi
+# SPDX-License-Identifier: Apache-2.0
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "canforge-analytics"
+version = "1.0.0"
+description = "Offline analytics, signal decoding and anomaly detection for CANForge CAN bus session logs (stdlib only)"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+authors = [{ name = "Parsa Fathi" }]
+keywords = ["CAN", "CAN bus", "automotive", "analytics", "CANForge", "education"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Education",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Education",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+canforge-analytics = "canforge_analytics.cli:main"
+
+[tool.setuptools]
+packages = ["canforge_analytics"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,64 @@
+{
+  "name": "CANForge Demo Vehicle",
+  "description": "Original synthetic educational simulation preset. These ECUs are virtual simulation components and do not represent or control any real vehicle system.",
+  "buses": [
+    {
+      "name": "sim_bus_1",
+      "bitrate": 500000
+    }
+  ],
+  "ecus": [
+    {
+      "name": "EngineECU",
+      "bus": "sim_bus_1",
+      "base_can_id": 256,
+      "periodic": [
+        {
+          "can_id": 256,
+          "dlc": 8,
+          "period_ms": 10,
+          "pattern": "rpm_sweep"
+        }
+      ]
+    },
+    {
+      "name": "TransmissionECU",
+      "bus": "sim_bus_1",
+      "base_can_id": 512,
+      "periodic": [
+        {
+          "can_id": 512,
+          "dlc": 8,
+          "period_ms": 50,
+          "pattern": "counter"
+        }
+      ]
+    },
+    {
+      "name": "BodyECU",
+      "bus": "sim_bus_1",
+      "base_can_id": 768,
+      "periodic": [
+        {
+          "can_id": 768,
+          "dlc": 8,
+          "period_ms": 200,
+          "pattern": "toggle"
+        }
+      ]
+    },
+    {
+      "name": "InstrumentClusterECU",
+      "bus": "sim_bus_1",
+      "base_can_id": 1024,
+      "periodic": [
+        {
+          "can_id": 1024,
+          "dlc": 8,
+          "period_ms": 100,
+          "pattern": "speed_profile"
+        }
+      ]
+    }
+  ]
+}
