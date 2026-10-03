@@ -1,0 +1,11 @@
+# CANForge — Automotive CAN Bus Simulator, Analyzer & Diagnostics Laboratory
+# Copyright © 2026 Parsa Fathi
+# SPDX-License-Identifier: Apache-2.0
+
+blank_issues_enabled: false
+contact_links:
+  - name: GitHub Discussions
+    url: https://github.com/ParsaFathii/CANForge/discussions
+    about: >-
+      Questions, ideas and usage help for the CANForge educational CAN bus
+      simulator — ask here before opening a bug report or feature request.

@@ -1,0 +1,87 @@
+# CANForge — Automotive CAN Bus Simulator, Analyzer & Diagnostics Laboratory
+# Copyright © 2026 Parsa Fathi
+# SPDX-License-Identifier: Apache-2.0
+
+name: C / C++ (protocol + engine)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "protocol/**"
+      - "engine/**"
+      - ".github/workflows/c-cpp.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "protocol/**"
+      - "engine/**"
+      - ".github/workflows/c-cpp.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  protocol:
+    name: "Protocol (C11) — ${{ matrix.os }}"
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      # The runner images ship a CMake, but the pip wheel pins a recent,
+      # identical version on both Linux and Windows for reproducibility.
+      - name: Install CMake + Ninja via pip
+        run: python -m pip install cmake ninja
+
+      # Single-config (Linux/Makefiles) and multi-config (Windows/MSVC)
+      # generators are both covered: --config/-C are no-ops on the other.
+      - name: Configure (Release)
+        run: cmake -S protocol -B protocol/build
+
+      - name: Build (Release)
+        run: cmake --build protocol/build --config Release
+
+      - name: Test (ctest)
+        run: ctest --test-dir protocol/build -C Release --output-on-failure
+
+  engine:
+    name: "Engine (C++20) — build, ctest, ASan/UBSan"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Install CMake via pip
+        run: python -m pip install cmake
+
+      # engine/CMakeLists.txt pulls protocol/ in via add_subdirectory, so the
+      # engine can be configured standalone from the repository root.
+      - name: Configure (Release)
+        run: cmake -S engine -B engine/build
+
+      - name: Build
+        run: cmake --build engine/build -j
+
+      - name: Test (ctest)
+        run: ctest --test-dir engine/build --output-on-failure
+
+      - name: Configure (ASan + UBSan)
+        run: >
+          cmake -S engine -B engine/build-asan
+          -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -g"
+          -DCMAKE_C_FLAGS="-fsanitize=address,undefined -g"
+
+      - name: Build (ASan + UBSan)
+        run: cmake --build engine/build-asan -j
+
+      - name: Test (ASan + UBSan)
+        run: ctest --test-dir engine/build-asan --output-on-failure
