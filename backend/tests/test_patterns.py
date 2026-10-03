@@ -25,7 +25,9 @@ from canforge_backend.engine.patterns import (
     toggle_pattern,
 )
 
-VECTORS_PATH = Path("/home/z/CANForge/examples/fixtures/pattern_vectors.json")
+VECTORS_PATH = (
+    Path(__file__).resolve().parents[2] / "examples" / "fixtures" / "pattern_vectors.json"
+)
 
 
 def test_counter_pattern_formula() -> None:

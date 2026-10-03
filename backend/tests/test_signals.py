@@ -14,7 +14,9 @@ from fastapi.testclient import TestClient
 
 from canforge_backend.services.signal_db import SignalDatabase, SignalValidationError
 
-REPO_DBC = Path("/home/z/CANForge/examples/dbc/canforge_demo_dbc.json")
+REPO_DBC = (
+    Path(__file__).resolve().parents[2] / "examples" / "dbc" / "canforge_demo_dbc.json"
+)
 
 
 def test_get_signals_database(client: TestClient) -> None:

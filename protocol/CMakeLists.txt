@@ -12,6 +12,12 @@ if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Release)
 endif()
 
+# MSVC keeps C11 atomics behind an experimental switch (stdatomic.h raises
+# error C1189 without it); GCC and Clang enable them as part of C11 itself.
+if(MSVC)
+    add_compile_options(/experimental:c11atomics)
+endif()
+
 add_library(canforge_protocol STATIC
     src/frame.c
     src/codec.c

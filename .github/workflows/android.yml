@@ -40,10 +40,13 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      # Accepts the Android SDK licenses; missing SDK components (platform 35)
-      # are then auto-installed by the Android Gradle Plugin during the build.
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      # The ubuntu runner image already ships the Android SDK (ANDROID_HOME)
+      # with cmdline-tools. android-actions/setup-android is not used: it
+      # installs the legacy "tools" package, which Google removed from the
+      # SDK repository. Accepting the licenses here lets the Android Gradle
+      # Plugin auto-install anything else (e.g. platform 35) it needs.
+      - name: Accept Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
 
       - name: Set up Gradle (with caching)
         uses: gradle/actions/setup-gradle@v4
