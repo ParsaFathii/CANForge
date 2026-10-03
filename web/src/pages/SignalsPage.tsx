@@ -233,9 +233,9 @@ export function SignalsPage(): React.JSX.Element {
     <div className="space-y-5">
       <PageHeader
         title="Signal Explorer"
-        description={`Signal database browser — namespace ${
+        description={`Signal database browser (namespace ${
           database.data?.database.namespace ?? '…'
-        }. Monitor live decoded values or decode payloads manually.`}
+        }). Monitor live decoded values or decode payloads manually.`}
         demo={database.demo}
       />
 

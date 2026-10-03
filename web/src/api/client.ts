@@ -276,7 +276,7 @@ export function describeApiError(err: unknown): string[] {
       return lines
     }
     if (err.isNetworkError) {
-      return ['Backend unreachable — check that the server is running.']
+      return ['Backend unreachable. Check that the server is running.']
     }
     return [err.message]
   }

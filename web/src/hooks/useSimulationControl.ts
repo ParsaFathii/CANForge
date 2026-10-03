@@ -34,7 +34,7 @@ export function useSimulationControl(): SimulationControl {
       const result = await dataSource.startSimulation()
       setDemo(result.demo)
       setRunning(true)
-      setMessage(`Simulation started — session ${result.data.session_id}`)
+      setMessage(`Simulation started (session ${result.data.session_id})`)
     } catch (err) {
       setMessage(describeApiError(err)[0] ?? 'Failed to start the simulation')
     } finally {
@@ -50,7 +50,7 @@ export function useSimulationControl(): SimulationControl {
       setRunning(false)
       const summary = result.data.summary
       setMessage(
-        `Stopped — ${summary.total_frames} frames in ${summary.duration_s.toFixed(1)} s (avg ${summary.avg_frames_per_second.toFixed(1)} fps)`,
+        `Stopped. ${summary.total_frames} frames in ${summary.duration_s.toFixed(1)} s (avg ${summary.avg_frames_per_second.toFixed(1)} fps)`,
       )
     } catch (err) {
       setMessage(describeApiError(err)[0] ?? 'Failed to stop the simulation')

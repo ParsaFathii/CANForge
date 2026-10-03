@@ -10,7 +10,7 @@ const LABELS: Record<FeedStatus, string> = {
   live: 'LIVE',
   connecting: 'CONNECTING',
   stale: 'STALE',
-  demo: 'DEMO DATA — synthetic',
+  demo: 'DEMO DATA (synthetic)',
 }
 
 /**
@@ -45,7 +45,7 @@ export function ConnectionBadge(): React.JSX.Element {
       <span
         className="badge badge-demo"
         data-status="stale"
-        title="Connected but no messages for 5 s — is the simulation running?"
+        title="Connected, but no messages for 5 s. Is the simulation running?"
       >
         <TriangleAlert className="size-3" aria-hidden />
         {LABELS.stale}
@@ -56,7 +56,7 @@ export function ConnectionBadge(): React.JSX.Element {
     <span
       className="badge badge-demo"
       data-status="demo"
-      title="Synthetic demo data — no live backend"
+      title="Synthetic demo data (no live backend)"
     >
       <CloudOff className="size-3" aria-hidden />
       {LABELS.demo}

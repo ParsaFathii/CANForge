@@ -82,7 +82,7 @@ export function Sidebar({
       {showLabels ? (
         <>
           <p className="mono">v1.0.0 · Apache-2.0</p>
-          <p className="mt-1">© 2026 Parsa Fathi — educational simulator</p>
+          <p className="mt-1">© 2026 Parsa Fathi · educational simulator</p>
         </>
       ) : (
         <p className="mono text-center">v1.0</p>

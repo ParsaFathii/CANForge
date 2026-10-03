@@ -233,7 +233,7 @@ export function FramesPage(): React.JSX.Element {
       <section className="card card-pad">
         <h2 className="mb-1 text-sm font-semibold">Inject frame</h2>
         <p className="mb-3 text-xs text-muted">
-          SIMULATION ONLY — transmits onto the virtual bus (validation: CAN ID
+          SIMULATION ONLY. Transmits onto the virtual bus (validation: CAN ID
           range, DLC 0–8, data length = DLC, bytes 0–255).
         </p>
         <form

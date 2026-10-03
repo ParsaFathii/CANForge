@@ -103,11 +103,11 @@ class FeedManager {
   private onClientStatus(status: FeedStatus): void {
     const reason =
       status === 'stale'
-        ? 'Connected, but no data received for 5 s — is the simulation running?'
+        ? 'Connected, but no data received for 5 s. Is the simulation running?'
         : this.mode === 'demo-auto'
-          ? 'Backend unreachable — showing synthetic demo data'
+          ? 'Backend unreachable, showing synthetic demo data'
           : status === 'demo'
-            ? 'Demo mode — synthetic data'
+            ? 'Demo mode (synthetic data)'
             : 'Connecting to the CANForge backend…'
     this.emitStatus(status, reason)
   }
@@ -117,7 +117,7 @@ class FeedManager {
     this.stopProbe()
     this.startDemo(
       'demo-auto',
-      'Backend unreachable — showing synthetic demo data',
+      'Backend unreachable, showing synthetic demo data',
     )
   }
 

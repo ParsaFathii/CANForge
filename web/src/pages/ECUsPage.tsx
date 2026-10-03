@@ -27,7 +27,7 @@ export function ECUsPage(): React.JSX.Element {
     <div className="space-y-5">
       <PageHeader
         title="ECU Monitor"
-        description="Virtual ECUs on the simulated bus — counters update live via the ecu_status channel (≈1 s)."
+        description="Virtual ECUs on the simulated bus. Counters update live via the ecu_status channel (≈1 s)."
         demo={query.demo}
         actions={
           <button type="button" className="btn" onClick={query.reload} disabled={query.loading}>

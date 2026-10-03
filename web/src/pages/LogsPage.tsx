@@ -60,7 +60,7 @@ export function LogsPage(): React.JSX.Element {
     <div className="space-y-5">
       <PageHeader
         title="Logs"
-        description="Session logbook on the backend — export as JSON, CSV or text."
+        description="Session logbook on the backend. Export as JSON, CSV or text."
         demo={logs.demo}
       />
 
@@ -180,7 +180,7 @@ export function LogsPage(): React.JSX.Element {
         <div className="mono max-h-72 overflow-auto bg-panel2/40 p-4 text-xs leading-5">
           {preview.length === 0 ? (
             <p className="py-6 text-center text-muted">
-              No traffic yet — start the simulation.
+              No traffic yet. Start the simulation.
             </p>
           ) : (
             preview.map((frame, index) => (

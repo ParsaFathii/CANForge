@@ -134,8 +134,8 @@ export function MonitorPage(): React.JSX.Element {
           onSelect={setSelected}
           emptyLabel={
             paused
-              ? 'Stream is paused — resume to continue.'
-              : 'Waiting for frames — start the simulation.'
+              ? 'Stream is paused. Resume to continue.'
+              : 'Waiting for frames. Start the simulation.'
           }
         />
       </div>

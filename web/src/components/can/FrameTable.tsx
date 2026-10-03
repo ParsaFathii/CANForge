@@ -47,7 +47,7 @@ export function FrameTable({
   onSelect,
   sortable = false,
   maxRows,
-  emptyLabel = 'No frames yet — start the simulation to see traffic.',
+  emptyLabel = 'No frames yet. Start the simulation to see traffic.',
 }: FrameTableProps): React.JSX.Element {
   const [sortKey, setSortKey] = useState<SortKey | null>(null)
   const [sortDir, setSortDir] = useState<SortDir>('desc')

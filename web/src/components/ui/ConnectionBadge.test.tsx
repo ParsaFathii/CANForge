@@ -15,8 +15,8 @@ describe('ConnectionBadge', () => {
   it('shows the amber demo state with the required label', () => {
     useConnectionStore.getState().setStatus('demo', 'Demo mode')
     render(<ConnectionBadge />)
-    expect(screen.getByText('DEMO DATA — synthetic')).toBeInTheDocument()
-    const badge = screen.getByText('DEMO DATA — synthetic').closest('span')
+    expect(screen.getByText('DEMO DATA (synthetic)')).toBeInTheDocument()
+    const badge = screen.getByText('DEMO DATA (synthetic)').closest('span')
     expect(badge).not.toBeNull()
     expect(badge?.dataset.status).toBe('demo')
   })

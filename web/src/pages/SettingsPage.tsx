@@ -33,7 +33,7 @@ export function SettingsPage(): React.JSX.Element {
 
   return (
     <div className="space-y-5">
-      <PageHeader title="Settings" description="Dashboard preferences — persisted in your browser." />
+      <PageHeader title="Settings" description="Dashboard preferences, persisted in your browser." />
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <section className="card card-pad space-y-5">
@@ -53,7 +53,7 @@ export function SettingsPage(): React.JSX.Element {
             >
               <input
                 className="input mono flex-1"
-                placeholder="(same origin — proxied)"
+                placeholder="(same origin, proxied)"
                 value={urlDraft}
                 aria-label="Backend base URL"
                 onChange={(event) => {
@@ -104,9 +104,9 @@ export function SettingsPage(): React.JSX.Element {
             <div>
               <h2 className="text-sm font-semibold">Demo mode</h2>
               <p className="text-xs text-muted">
-                Force the seeded, deterministic demo data source (offline-safe).
-                Without it, demo data is only used when the backend is
-                unreachable.
+                Force the seeded, deterministic demo data source (works
+                offline). Without it, demo data is only used when the backend
+                is unreachable.
               </p>
             </div>
             <ToggleSwitch
@@ -195,8 +195,8 @@ export function SettingsPage(): React.JSX.Element {
       </div>
 
       <p className="text-xs text-muted">
-        CANForge web dashboard · v1.0.0 · Apache-2.0 © 2026 Parsa Fathi —
-        educational simulator, synthetic data only.
+        CANForge web dashboard · v1.0.0 · Apache-2.0 © 2026 Parsa Fathi.
+        Educational simulator, synthetic data only.
       </p>
     </div>
   )

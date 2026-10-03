@@ -97,7 +97,7 @@ export function DiagnosticsPage(): React.JSX.Element {
       const response = await dataSource.diagnosticsClear(ecu)
       setDemo(response.demo)
       setClearInfo(
-        `Cleared ${response.data.cleared} DTC${response.data.cleared === 1 ? '' : 's'} — ${response.data.remaining} remaining.`,
+        `Cleared ${response.data.cleared} DTC${response.data.cleared === 1 ? '' : 's'}. ${response.data.remaining} remaining.`,
       )
       // Refresh the DTC table.
       const refreshed = await dataSource.diagnosticsRead({
@@ -118,7 +118,7 @@ export function DiagnosticsPage(): React.JSX.Element {
     <div className="space-y-5">
       <PageHeader
         title="Diagnostics"
-        description="UDS-style services against the virtual ECUs — synthetic educational data."
+        description="UDS-style services against the virtual ECUs (synthetic educational data)."
         demo={demo}
       />
 
@@ -196,7 +196,7 @@ export function DiagnosticsPage(): React.JSX.Element {
                 >
                   {availableDids.map((info) => (
                     <option key={info.did} value={info.did}>
-                      {info.did} — {info.label}
+                      {info.did} · {info.label}
                     </option>
                   ))}
                   <option value={CUSTOM_DID}>Custom…</option>
@@ -270,7 +270,7 @@ export function DiagnosticsPage(): React.JSX.Element {
           <div className="flex items-center gap-2 border-b border-line px-4 py-3">
             <Stethoscope className="size-4 text-accent" aria-hidden />
             <h2 className="text-sm font-semibold">
-              Result — {result.ecu} / {result.service}
+              Result: {result.ecu} / {result.service}
               {demo && <span className="badge badge-demo ml-2">demo</span>}
             </h2>
           </div>

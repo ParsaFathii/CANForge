@@ -22,7 +22,7 @@ function NotFoundPage(): React.JSX.Element {
     <div className="card card-pad flex flex-col items-center gap-3 py-16 text-center">
       <p className="mono text-5xl font-bold text-accent">404</p>
       <p className="text-sm text-muted">
-        This route does not exist on the CAN bus.
+        This page does not exist.
       </p>
       <Link to="/" className="btn btn-primary">
         Back to the dashboard
