@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  CANForge — Automotive CAN Bus Simulator, Analyzer & Diagnostics Laboratory
+  Copyright © 2026 Parsa Fathi
+  SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+
+    <string name="app_name">CANForge</string>
+    <string name="dashboard_subtitle">Automotive CAN bus laboratory</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_monitor">Monitor</string>
+    <string name="nav_ecus">ECUs</string>
+    <string name="nav_diagnostics">Diagnostics</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Actions -->
+    <string name="action_start">Start</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_save_reconnect">Save &amp; reconnect</string>
+    <string name="action_test_connection">Test connection</string>
+    <string name="action_identify">Identify</string>
+    <string name="action_read_dtcs">Read DTCs</string>
+    <string name="action_read_data">Read data</string>
+    <string name="action_clear_dtcs">Clear DTCs</string>
+    <string name="action_dismiss">Dismiss</string>
+
+    <!-- Connection / simulation status -->
+    <string name="status_connected">Connected</string>
+    <string name="status_connecting">Connecting…</string>
+    <string name="status_offline">Offline</string>
+    <string name="status_running">Running</string>
+    <string name="status_stopped">Stopped</string>
+    <string name="status_unknown">Unknown</string>
+
+    <!-- Section headers -->
+    <string name="section_simulation">Simulation</string>
+    <string name="section_recent_frames">Recent frames</string>
+    <string name="section_raw_frame">Raw frame</string>
+    <string name="section_decoded_signals">Decoded signals</string>
+    <string name="section_ecus">ECUs</string>
+    <string name="section_services">Services</string>
+    <string name="section_identification">Identification</string>
+    <string name="section_read_data">Read data</string>
+    <string name="section_dtcs">Diagnostic trouble codes</string>
+    <string name="section_server">Server</string>
+    <string name="section_about">About</string>
+
+    <!-- Dashboard -->
+    <string name="kpi_fps">Frames / second</string>
+    <string name="kpi_total_frames">Total frames</string>
+    <string name="kpi_active_ecus">Active ECUs</string>
+    <string name="kpi_utilization">Bus utilization</string>
+    <string name="dashboard_waiting_frames">Waiting for frames — start the simulation to see live traffic.</string>
+    <string name="dashboard_working">Working…</string>
+
+    <!-- Live monitor -->
+    <string name="monitor_title">Live monitor</string>
+    <string name="monitor_filter_label">CAN-ID filter</string>
+    <string name="monitor_filter_support">Decimal (256) or hex (0x100)</string>
+    <string name="monitor_filter_invalid">Invalid CAN-ID</string>
+    <string name="monitor_filter_all">All</string>
+    <string name="monitor_empty">Waiting for frames…</string>
+    <string name="monitor_offline_banner">Live feed offline — reconnecting automatically…</string>
+    <string name="monitor_showing_counts">Showing %1$d of %2$d buffered frames</string>
+
+    <!-- ECU monitor -->
+    <string name="ecu_title">ECU monitor</string>
+    <string name="ecu_no_ecus">No ECUs found — start the simulation first.</string>
+
+    <!-- Diagnostics -->
+    <string name="diag_title">Diagnostics</string>
+    <string name="diag_notice">Educational simulator only — DTC codes (CF…) and VINs (CFSIM…) are synthetic. This tool is not connected to a real vehicle.</string>
+    <string name="diag_no_ecus">No ECUs available — start the simulation first.</string>
+    <string name="diag_did_label">DID</string>
+    <string name="diag_did_hint">e.g. 0xF190</string>
+    <string name="diag_no_dtcs">No DTCs stored.</string>
+    <string name="diag_busy">Communicating…</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_base_url_label">Base URL</string>
+    <string name="settings_base_url_support">Default: http://10.0.2.2:8000 (Android emulator host loopback)</string>
+    <string name="settings_websocket">WebSocket</string>
+    <string name="settings_checking">Checking…</string>
+
+    <!-- About -->
+    <string name="about_body">Native Kotlin client for CANForge — an educational CAN bus simulator, analyzer and diagnostics laboratory.</string>
+    <string name="about_license">Version 1.0.0 · Apache-2.0 · Copyright © 2026 Parsa Fathi</string>
+    <string name="about_flutter_note">This is a native Android implementation, separate from the Flutter client in mobile/flutter.</string>
+
+</resources>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  CANForge — Automotive CAN Bus Simulator, Analyzer & Diagnostics Laboratory
+  Copyright © 2026 Parsa Fathi
+  SPDX-License-Identifier: Apache-2.0
+
+  Original adaptive-icon foreground: a stylized CAN-bus topology drawn as a
+  horizontal bus line with four ECUs (stub connections) and a highlighted
+  central node. All artwork is original; no third-party assets are used.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Shared horizontal CAN bus line -->
+    <path
+        android:pathData="M24,54 L84,54"
+        android:strokeColor="#2DD4BF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round" />
+
+    <!-- Stub lines from the bus to each peripheral ECU node -->
+    <path
+        android:pathData="M34,40 L34,52 M74,40 L74,52 M34,68 L34,56 M74,68 L74,56"
+        android:strokeColor="#14B8A6"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round" />
+
+    <!-- Central node (emerald) -->
+    <path
+        android:pathData="M54,54 m-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0"
+        android:fillColor="#34D399" />
+
+    <!-- Central node inner dot -->
+    <path
+        android:pathData="M54,54 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0"
+        android:fillColor="#0F172A" />
+
+    <!-- Four peripheral ECU nodes -->
+    <path
+        android:pathData="M34,40 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0"
+        android:fillColor="#5EEAD4" />
+    <path
+        android:pathData="M74,40 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0"
+        android:fillColor="#5EEAD4" />
+    <path
+        android:pathData="M34,68 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0"
+        android:fillColor="#5EEAD4" />
+    <path
+        android:pathData="M74,68 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0"
+        android:fillColor="#5EEAD4" />
+
+</vector>
