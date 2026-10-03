@@ -400,7 +400,7 @@ class ApiClient {
     }
     if (!extended && canId > 0x7FF) {
       throw const ApiException(
-        'Standard (11-bit) CAN ids must not exceed 0x7FF — mark the frame as '
+        'Standard (11-bit) CAN ids must not exceed 0x7FF. Mark the frame as '
         'extended for 29-bit ids.',
       );
     }

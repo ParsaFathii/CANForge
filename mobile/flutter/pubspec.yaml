@@ -4,9 +4,9 @@
 
 name: canforge
 description: >-
-  CANForge mobile client — a Flutter front-end for the CANForge educational
-  CAN bus simulator: live frame monitoring, signal decoding, replay control
-  and simulated UDS-style diagnostics.
+  Flutter client for the CANForge educational CAN bus simulator: live frame
+  monitoring, signal decoding, replay control and simulated UDS-style
+  diagnostics.
 publish_to: 'none'
 version: 1.0.0+1
 

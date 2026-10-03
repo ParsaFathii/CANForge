@@ -141,7 +141,7 @@ class _DiagnosticsScreenState extends State<DiagnosticsScreen> {
       messenger.showSnackBar(
         SnackBar(
           content: Text(
-            'Cleared ${result.cleared} DTC(s) on ${result.ecu} — '
+            'Cleared ${result.cleared} DTC(s) on ${result.ecu}. '
             '${result.remaining} remaining.',
           ),
         ),
@@ -184,8 +184,8 @@ class _DiagnosticsScreenState extends State<DiagnosticsScreen> {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    'Educational simulator — diagnostics responses are '
-                    'synthetic. DTC codes start with CF, VINs with CFSIM. No '
+                    'Educational simulator. Diagnostics responses are '
+                    'synthetic: DTC codes start with CF, VINs with CFSIM. No '
                     'real vehicle is involved.',
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.textTheme.bodySmall?.color,
@@ -244,7 +244,7 @@ class _DiagnosticsScreenState extends State<DiagnosticsScreen> {
                       children: <Widget>[
                         Expanded(
                           child: Text(
-                            'No ECUs loaded yet — start the simulation or '
+                            'No ECUs loaded yet. Start the simulation or '
                             'retry.',
                             style: theme.textTheme.bodySmall
                                 ?.copyWith(color: theme.hintColor),
@@ -479,7 +479,7 @@ class _DiagnosticsScreenState extends State<DiagnosticsScreen> {
           ),
           const SizedBox(height: 4),
           Text(
-            'All codes are synthetic (CF…) and clearly simulated.',
+            'All codes are synthetic (CF…).',
             style: theme.textTheme.bodySmall?.copyWith(color: theme.hintColor),
           ),
           const SizedBox(height: 12),

@@ -146,7 +146,7 @@ internal fun Throwable.toUserMessage(): String = when (this) {
             "Server error (HTTP ${code()})"
         }
     }
-    is IOException -> "Cannot reach the server — check that the backend is running and the base URL is correct"
+    is IOException -> "Cannot reach the server. Check that the backend is running and the base URL is correct"
     is SerializationException -> "Received a malformed response from the server"
     else -> "Unexpected error: ${message ?: javaClass.simpleName}"
 }

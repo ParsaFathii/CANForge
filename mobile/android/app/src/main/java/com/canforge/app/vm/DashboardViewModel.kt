@@ -136,7 +136,7 @@ class DashboardViewModel(private val repository: CanRepository) : ViewModel() {
                 .onSuccess { response ->
                     val summary = response.summary
                     val notice = if (summary != null) {
-                        "Simulation stopped — ${summary.totalFrames} frames " +
+                        "Simulation stopped: ${summary.totalFrames} frames " +
                             "in ${summary.durationS}s"
                     } else {
                         "Simulation stopped"

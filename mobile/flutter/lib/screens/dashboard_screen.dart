@@ -117,8 +117,7 @@ class _ConnectionCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     connecting
-                        ? 'Contacting ${controller.baseUrl} — this may take a '
-                            'moment.'
+                        ? 'Contacting ${controller.baseUrl}.'
                         : controller.connectionError ??
                             'Unknown connection problem.',
                     style: theme.textTheme.bodySmall
@@ -140,7 +139,7 @@ class _ConnectionCard extends StatelessWidget {
 
     final health = controller.health;
     final engineMode =
-        health?.engine.mode ?? controller.serverStatus?.engineMode ?? '—';
+        health?.engine.mode ?? controller.serverStatus?.engineMode ?? '-';
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: CanForgeTheme.panel(context),
@@ -171,7 +170,7 @@ class _ConnectionCard extends StatelessWidget {
             runSpacing: 6,
             children: <Widget>[
               StatusChip(
-                label: 'v${health?.version ?? '—'}',
+                label: 'v${health?.version ?? '-'}',
                 tone: StatusTone.neutral,
                 dense: true,
               ),
@@ -201,7 +200,7 @@ class _ConnectionCard extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            'Backend: ${controller.baseUrl} — change it in Settings.',
+            'Backend: ${controller.baseUrl} (change it in Settings).',
             style: theme.textTheme.bodySmall?.copyWith(color: theme.hintColor),
           ),
         ],
@@ -237,7 +236,7 @@ class _SimulationCard extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'Simulation — demo_vehicle preset',
+                  'Simulation (demo_vehicle preset)',
                   style: theme.textTheme.titleSmall
                       ?.copyWith(fontWeight: FontWeight.w700),
                 ),
@@ -253,10 +252,9 @@ class _SimulationCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             active
-                ? 'The virtual bus is generating synthetic CAN traffic from four '
-                    'demo ECUs.'
-                : 'Stopped. Start the simulation to generate synthetic CAN '
-                    'traffic on sim_bus_1.',
+                ? 'Generating synthetic CAN traffic from four demo ECUs.'
+                : 'Stopped. Start the simulation to generate synthetic traffic '
+                    'on sim_bus_1.',
             style: theme.textTheme.bodySmall?.copyWith(color: theme.hintColor),
           ),
           if (session != null && session.isNotEmpty) ...<Widget>[
@@ -321,7 +319,7 @@ class _SimulationCard extends StatelessWidget {
       messenger.showSnackBar(
         SnackBar(
           content: Text(
-            'Simulation started — engine ${result.engineMode}, session '
+            'Simulation started. Engine ${result.engineMode}, session '
             '${result.sessionId.substring(0, 8)}…',
           ),
         ),
@@ -341,7 +339,7 @@ class _SimulationCard extends StatelessWidget {
       messenger.showSnackBar(
         SnackBar(
           content: Text(
-            'Simulation stopped — ${NumberFormat('#,##0').format(result.summary.totalFrames)} frames in '
+            'Simulation stopped. ${NumberFormat('#,##0').format(result.summary.totalFrames)} frames in '
             '${result.summary.durationS.toStringAsFixed(1)} s.',
           ),
         ),
@@ -397,8 +395,7 @@ class _FpsCard extends StatelessWidget {
           const SizedBox(height: 10),
           if (recent.length < 2)
             Text(
-              'Collecting samples — the statistics history fills at one sample '
-              'per second.',
+              'Collecting samples (one per second).',
               style:
                   theme.textTheme.bodySmall?.copyWith(color: theme.hintColor),
             )
@@ -484,7 +481,7 @@ class _RecentFramesCard extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(10, 8, 10, 0),
             child: Text(
-              'Tap a frame for full details and decoded signals.',
+              'Tap a frame for details and decoded signals.',
               style:
                   theme.textTheme.bodySmall?.copyWith(color: theme.hintColor),
             ),

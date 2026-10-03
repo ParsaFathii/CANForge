@@ -53,7 +53,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     await controller.setBaseUrl(url);
     messenger.showSnackBar(
       SnackBar(
-        content: Text('Backend set to ${controller.baseUrl} — reconnecting.'),
+        content: Text('Backend set to ${controller.baseUrl}. Reconnecting.'),
       ),
     );
   }
@@ -113,7 +113,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         dense: true,
                       ),
                     StatusChip(
-                      label: 'engine ${controller.health?.engine.mode ?? '—'}',
+                      label: 'engine ${controller.health?.engine.mode ?? '-'}',
                       tone: StatusTone.info,
                       dense: true,
                     ),
@@ -142,8 +142,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 Text(
                   'Android emulator: use http://10.0.2.2:8000 (loopback to the '
                   'host). Desktop: use http://localhost:8000. The change '
-                  'applies immediately for this app session and is not '
-                  'persisted between restarts.',
+                  'applies immediately and is not persisted between restarts.',
                   style: theme.textTheme.bodySmall
                       ?.copyWith(color: theme.hintColor),
                 ),
@@ -232,7 +231,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 const SizedBox(height: 10),
                 Text(
                   'Automotive CAN Bus Simulator, Analyzer & Diagnostics '
-                  'Laboratory — mobile client.',
+                  'Laboratory (mobile client).',
                   style: theme.textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 10),

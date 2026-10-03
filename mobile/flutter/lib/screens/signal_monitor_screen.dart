@@ -268,7 +268,7 @@ class _SignalTile extends StatelessWidget {
                 ),
               ),
               StatusChip(
-                label: value == null ? '—' : (value.inRange ? 'OK' : 'RANGE'),
+                label: value == null ? '-' : (value.inRange ? 'OK' : 'RANGE'),
                 tone: value == null
                     ? StatusTone.neutral
                     : (value.inRange
@@ -283,7 +283,7 @@ class _SignalTile extends StatelessWidget {
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
             child: Text(
-              value == null ? '—' : formatPhysicalValue(value.physicalValue),
+              value == null ? '-' : formatPhysicalValue(value.physicalValue),
               style: CanForgeTheme.mono(
                 fontSize: 22,
                 color: theme.colorScheme.onSurface,

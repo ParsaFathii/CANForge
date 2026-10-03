@@ -204,8 +204,7 @@ class _HistoryPanel extends StatelessWidget {
             child: values.length < 2
                 ? Center(
                     child: Text(
-                      'Collecting samples — one point per second, up to ten '
-                      'minutes of history.',
+                      'Collecting samples (one per second).',
                       textAlign: TextAlign.center,
                       style: theme.textTheme.bodySmall
                           ?.copyWith(color: theme.hintColor),
@@ -265,7 +264,7 @@ class _PerIdPanel extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 12),
               child: Text(
-                'No per-ID statistics available yet — start the simulation.',
+                'No per-ID statistics yet. Start the simulation.',
                 style:
                     theme.textTheme.bodySmall?.copyWith(color: theme.hintColor),
               ),

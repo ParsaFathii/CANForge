@@ -31,7 +31,7 @@ class EcuListScreen extends StatelessWidget {
                   icon: Icons.memory,
                   title: 'No ECUs',
                   message: 'Start the simulation to bring the demo ECUs '
-                      'online, or check the backend connection.',
+                      'online.',
                 ),
               ],
             )

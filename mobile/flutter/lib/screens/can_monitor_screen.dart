@@ -189,7 +189,7 @@ class _CanMonitorScreenState extends State<CanMonitorScreen> {
                       const SizedBox(width: 6),
                       Expanded(
                         child: Text(
-                          'Live stream offline — pull down to refresh frames '
+                          'Live stream offline. Pull down to refresh frames '
                           'from the backend.',
                           style: theme.textTheme.bodySmall
                               ?.copyWith(color: theme.hintColor),
@@ -214,11 +214,9 @@ class _CanMonitorScreenState extends State<CanMonitorScreen> {
                         icon: Icons.receipt_long_outlined,
                         title: _paused ? 'List paused' : 'No frames',
                         message: _paused
-                            ? 'The list is paused. Resume to follow live '
-                                'traffic again.'
+                            ? 'Resume to follow live traffic.'
                             : 'No frames match the current filters, or the bus '
-                                'is idle. Start the simulation and check the '
-                                'filters.',
+                                'is idle.',
                       ),
                     ],
                   )

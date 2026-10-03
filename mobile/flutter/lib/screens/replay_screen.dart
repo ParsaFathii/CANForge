@@ -47,7 +47,7 @@ class _ReplayScreenState extends State<ReplayScreen> {
       messenger.showSnackBar(
         SnackBar(
           content: Text(
-            'Replay started — ${NumberFormat('#,##0').format(result.frameCount)} '
+            'Replay started. ${NumberFormat('#,##0').format(result.frameCount)} '
             'frames at ×${result.speed.toStringAsFixed(1)}.',
           ),
         ),
@@ -127,15 +127,14 @@ class _ReplayScreenState extends State<ReplayScreen> {
                 if (_source == 'session') ...<Widget>[
                   const SizedBox(height: 12),
                   Text(
-                    'The backend replays the latest recorded session. '
-                    'Recorded sessions:',
+                    'The backend replays the latest recorded session:',
                     style: theme.textTheme.bodySmall
                         ?.copyWith(color: theme.hintColor),
                   ),
                   const SizedBox(height: 6),
                   if (sessions.isEmpty)
                     Text(
-                      'No recorded sessions yet — run a simulation first.',
+                      'No recorded sessions yet. Run a simulation first.',
                       style: theme.textTheme.bodySmall
                           ?.copyWith(color: theme.hintColor),
                     )
@@ -196,8 +195,7 @@ class _ReplayScreenState extends State<ReplayScreen> {
                       setState(() => _speed = (value * 10).round() / 10),
                 ),
                 Text(
-                  '0.1× to 10× real time. Applied when the replay starts and '
-                  'on resume.',
+                  '0.1× to 10× real time. Applied on start and resume.',
                   style: theme.textTheme.bodySmall
                       ?.copyWith(color: theme.hintColor),
                 ),
@@ -278,8 +276,8 @@ class _ReplayScreenState extends State<ReplayScreen> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(10, 4, 10, 6),
                   child: Text(
-                    'Replayed frames are re-transmitted on the virtual bus — '
-                    'they appear below and in the CAN monitor.',
+                    'Replayed frames are re-transmitted on the virtual bus. '
+                    'They appear below and in the CAN monitor.',
                     style: theme.textTheme.bodySmall
                         ?.copyWith(color: theme.hintColor),
                   ),
@@ -290,8 +288,8 @@ class _ReplayScreenState extends State<ReplayScreen> {
                     child: EmptyState(
                       icon: Icons.replay_outlined,
                       title: 'Waiting for frames',
-                      message: 'No bus traffic yet — start a replay or the '
-                          'simulation.',
+                      message: 'No bus traffic yet. Start the simulation or a '
+                          'replay.',
                       compact: true,
                     ),
                   )

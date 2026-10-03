@@ -97,7 +97,7 @@ class FrameTile extends StatelessWidget {
                   ),
                   const SizedBox(height: 3),
                   Text(
-                    frame.dataHex.isEmpty ? '—' : frame.dataHex,
+                    frame.dataHex.isEmpty ? '-' : frame.dataHex,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: CanForgeTheme.mono(

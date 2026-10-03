@@ -138,26 +138,26 @@ class _ConnectionChipState extends State<ConnectionChip> {
         if (last == null) {
           label = 'NO DATA';
           tooltip =
-              'WebSocket connected, but no data has been received yet. Start '
-              'the simulation to generate traffic.';
+              'WebSocket connected, but no data yet. Start the simulation to '
+              'generate traffic.';
           tone = StatusTone.warning;
         } else if (stale) {
           label = 'STALE';
-          tooltip = 'WebSocket connected, but no data received for over '
-              '5 seconds — the bus may be idle.';
+          tooltip = 'WebSocket connected, but no data for over 5 seconds. '
+              'The bus may be idle.';
           tone = StatusTone.warning;
         } else {
           label = 'LIVE';
-          tooltip = 'Streaming live data from the CANForge backend.';
+          tooltip = 'Streaming live data from the backend.';
           tone = StatusTone.positive;
         }
       case WsConnectionState.connecting:
         label = 'CONNECTING';
-        tooltip = 'Connecting to the CANForge backend…';
+        tooltip = 'Connecting to the backend…';
         tone = StatusTone.info;
       case WsConnectionState.disconnected:
         label = 'OFFLINE';
-        tooltip = 'WebSocket disconnected — retrying automatically with '
+        tooltip = 'WebSocket disconnected. Retrying automatically with '
             'exponential backoff.';
         tone = StatusTone.negative;
     }
