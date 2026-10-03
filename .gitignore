@@ -1,0 +1,66 @@
+# Build outputs
+build/
+build-*/
+dist/
+out/
+*.o
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+htmlcov/
+.coverage
+
+# Node / Web
+node_modules/
+.vite/
+coverage/
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+
+# Android / Gradle
+.gradle/
+local.properties
+*.apk
+*.aab
+.kotlin/
+captures/
+
+# IDE / editor
+.idea/
+.vscode/
+*.iml
+
+# Environment & secrets — never commit real credentials
+.env
+.env.*
+!.env.example
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Logs (keep committed sample logs under examples/)
+*.log
+
+# CMake generated
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
