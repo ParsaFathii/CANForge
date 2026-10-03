@@ -2,17 +2,16 @@
 
 # Contributing to CANForge
 
-Thank you for your interest in improving CANForge! This document describes how to
+Thank you for your interest in improving CANForge. This document describes how to
 set up each component, the standards we hold contributions to, and how changes move
 from idea to merged commit.
 
 Before anything else, please read:
 
-- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — our community standards.
-- [SECURITY.md](SECURITY.md) — how to report security issues (never via public issues).
-- The top of this repository's shared worklog/contracts — the REST API, WebSocket
-  and C ABI contracts are **frozen interfaces**: all clients depend on them, so
-  changes require a proposal first.
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md): our community standards.
+- [SECURITY.md](SECURITY.md): how to report security issues (never via public issues).
+- The REST API, WebSocket and C ABI contracts are **frozen interfaces**: all
+  clients depend on them, so changes require a proposal first.
 
 > **Scope reminder:** CANForge is an educational simulator. Contributions must not
 > introduce real-vehicle interfacing, random data in production paths, or
@@ -43,7 +42,7 @@ ctest --test-dir engine/build --output-on-failure
 ```
 
 The engine links the protocol library automatically. `pattern_dump`'s output must
-stay byte-identical to `examples/fixtures/pattern_vectors.json` — if you change a
+stay byte-identical to `examples/fixtures/pattern_vectors.json`; if you change a
 pattern formula, regenerate the file and update the Python fallback and its tests
 in the same change.
 
@@ -57,7 +56,7 @@ python3 -m venv .venv
 .venv/bin/uvicorn canforge_backend.main:app --reload --port 8000   # run it
 ```
 
-Configuration is environment-driven — copy [.env.example](.env.example) for the
+Configuration is environment-driven; copy [.env.example](.env.example) for the
 documented variables. `native` engine mode requires
 `engine/build/libcanforge_engine.so` to exist (otherwise use `auto`/`fallback`).
 
@@ -71,7 +70,7 @@ python3 -m venv .venv
 .venv/bin/ruff check .
 ```
 
-The runtime is Python-stdlib-only by design — do not add runtime dependencies.
+The runtime is Python-stdlib-only by design; do not add runtime dependencies.
 
 ### Web dashboard (`web/`)
 
@@ -82,7 +81,7 @@ npm run dev          # http://localhost:5173 (proxies /api and /ws to :8000)
 ```
 
 Run the backend on port 8000 for live mode; without it the dashboard runs in
-clearly-labeled demo mode.
+demo mode (amber badge).
 
 ### Flutter client (`mobile/flutter/`)
 
@@ -134,7 +133,7 @@ committed so no Gradle installation is needed.
 ### C++ (`engine/`)
 
 - C++20; `-Wall -Wextra -Wpedantic` clean.
-- Sanitizers (ASan + UBSan) run in CI — reproduce locally with the
+- Sanitizers (ASan + UBSan) run in CI; reproduce locally with the
   `-DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -g"` build shown in
   [engine/README.md](engine/README.md).
 - Determinism is a contract: no random data, no time sources in payload paths;
@@ -145,7 +144,7 @@ committed so no Gradle installation is needed.
 
 - Type hints everywhere; Python 3.12 syntax is welcome.
 - `ruff` clean (`line-length = 100`); docstrings for public functions.
-- Pydantic models own the wire format — never hand-build contract JSON.
+- Pydantic models own the wire format; never hand-build contract JSON.
 
 ### Web (`web/`)
 
@@ -161,7 +160,7 @@ committed so no Gradle installation is needed.
 
 ### Kotlin (`mobile/android/`)
 
-- Idiomatic Kotlin; MVVM with `StateFlow<UiState>` — screens stay stateless.
+- Idiomatic Kotlin; MVVM with `StateFlow<UiState>`, and screens stay stateless.
 - Wire JSON is mapped through `@SerialName` DTOs; never parse raw maps in UI code.
 - Every change ships with unit tests (pure JVM, no device required).
 
@@ -173,7 +172,7 @@ A change is not done until the relevant suites pass. Exact commands:
 |---|---|
 | C protocol | `cmake -S protocol -B protocol/build && cmake --build protocol/build && ctest --test-dir protocol/build --output-on-failure` |
 | C++ engine | `cmake -S engine -B engine/build && cmake --build engine/build && ctest --test-dir engine/build --output-on-failure` |
-| Pattern vectors | `./engine/build/pattern_dump` — output must equal `examples/fixtures/pattern_vectors.json` |
+| Pattern vectors | `./engine/build/pattern_dump` (output must equal `examples/fixtures/pattern_vectors.json`) |
 | Backend | `cd backend && .venv/bin/pytest` |
 | Analytics | `cd analytics && .venv/bin/pytest && .venv/bin/ruff check .` |
 | Web | `cd web && npm run lint && npx vitest run && npm run build` |
@@ -186,8 +185,8 @@ Rules of thumb:
 - Bug fix ⇒ a test that fails before the fix and passes after.
 - Never weaken a test to make it pass; if the contract is wrong, propose changing
   the contract first.
-- Report what you actually ran: exact commands, pass/fail counts, and any skips —
-  do not claim unexecuted tests.
+- Report what you actually ran: exact commands, pass/fail counts, and any skips.
+  Do not claim unexecuted tests.
 
 ## Commit Conventions
 
@@ -208,7 +207,7 @@ Real examples from this repository's history:
 - `chore: initialize CANForge repository`
 - `feat: implement portable CAN frame protocol`
 
-One logical change per commit — formatting, refactors and behavior changes belong
+One logical change per commit; formatting, refactors and behavior changes belong
 in separate commits.
 
 ## Pull Request Process
@@ -217,7 +216,7 @@ in separate commits.
    approach (especially for anything touching a frozen contract or a public
    schema).
 2. Create a feature branch and make your changes with tests.
-3. Fill in the pull request template — it asks you to confirm:
+3. Fill in the pull request template; it asks you to confirm:
    - [ ] the change and its motivation are described clearly,
    - [ ] all relevant test suites were run and pass (list exact commands),
    - [ ] new/changed behavior is covered by tests,
@@ -231,7 +230,7 @@ in separate commits.
 
 ## Documentation Expectations
 
-- The working language of the repository is **English** — code comments,
+- The working language of the repository is **English**: code comments,
   identifiers, commit messages and docs.
 - The Persian documentation in [`docs/fa/`](docs/fa/) is a first-class mirror: when
   you change user-facing behavior or documents, update (or coordinate the update
@@ -256,13 +255,13 @@ in separate commits.
   request you agree your contribution is licensed under
   [LICENSE](LICENSE) with attribution maintained as **Copyright © 2026 Parsa
   Fathi** for the combined work.
-- Do not commit third-party source code, databases or datasets — dependencies are
+- Do not commit third-party source code, databases or datasets; dependencies are
   declared in the manifests (`pyproject.toml`, `package.json`, `pubspec.yaml`,
   Gradle files) and recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-- Never commit secrets, tokens or credentials — configuration goes through the
+- Never commit secrets, tokens or credentials; configuration goes through the
   [.env.example](.env.example) pattern.
 
 ---
 
-Copyright © 2026 Parsa Fathi — Apache-2.0. CANForge is original software created
+Copyright © 2026 Parsa Fathi, Apache-2.0. CANForge is original software created
 by Parsa Fathi and released under the Apache License 2.0.

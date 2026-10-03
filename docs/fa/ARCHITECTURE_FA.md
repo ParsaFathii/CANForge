@@ -1,20 +1,20 @@
 # معماری
 
-> **CANForge — آزمایشگاه شبیه‌سازی، تحلیل و تشخیص شبکه CAN خودرو**
-> کپی‌رایت © ۲۰۲۶ پارسا فتحی — مجوز Apache-2.0
+> **CANForge: آزمایشگاه شبیه‌سازی، تحلیل و تشخیص شبکه CAN خودرو**
+> کپی‌رایت © ۲۰۲۶ پارسا فتحی، مجوز Apache-2.0
 
-این سند معماری **واقعی و پیاده‌سازی‌شده** CANForge را لایه‌به‌لایه شرح می‌دهد. مرجع انگلیسی لایه‌های C و C++ عبارت‌اند از [`../../protocol/README.md`](../../protocol/README.md) و [`../../engine/README.md`](../../engine/README.md).
+این سند معماری پیاده‌سازی‌شدهٔ CANForge را لایه‌به‌لایه شرح می‌دهد. مرجع انگلیسی لایه‌های C و C++ عبارت‌اند از [`../../protocol/README.md`](../../protocol/README.md) و [`../../engine/README.md`](../../engine/README.md).
 
 ---
 
 ## فهرست
 
 - [نمای کلی](#نمای-کلی)
-- [لایه 1 — پروتکل C11 (protocol/)](#لایه-1--پروتکل-c11-protocol)
-- [لایه 2 — موتور C++20 (engine/)](#لایه-2--موتور-c20-engine)
-- [لایه 3 — سرور FastAPI (backend/)](#لایه-3--سرور-fastapi-backend)
-- [لایه 4 — کلاینت‌ها](#لایه-4--کلاینت‌ها)
-- [دیاگرام‌ها](#دیاگرام‌ها)
+- [لایه 1: پروتکل C11 (protocol/)](#لایه-1-پروتکل-c11-protocol)
+- [لایه 2: موتور C++20 (engine/)](#لایه-2-موتور-c20-engine)
+- [لایه 3: سرور FastAPI (backend/)](#لایه-3-سرور-fastapi-backend)
+- [لایه 4: کلاینت‌ها](#لایه-4-کلاینتها)
+- [دیاگرام‌ها](#دیاگرامها)
 
 ---
 
@@ -24,14 +24,14 @@ CANForge یک زنجیره چهارلایه است که هر لایه فقط ا�
 
 ```text
 Clients (REST /api/v1 + WebSocket /ws)
-  ├── React Dashboard   — web/
-  ├── Flutter App       — mobile/flutter/
-  └── Kotlin App        — mobile/android/
+  ├── React Dashboard   · web/
+  ├── Flutter App       · mobile/flutter/
+  └── Kotlin App        · mobile/android/
         │
         ▼
 Backend (Python 3.12 + FastAPI)
   ├── engine/native.py   ── ctypes ──►  libcanforge_engine.so (C ABI v1)
-  └── engine/fallback.py — pure-Python engine (same contract)
+  └── engine/fallback.py · pure-Python engine (same contract)
         │
         ▼
 Engine (C++20): CanBus · VirtualECU · patterns
@@ -42,7 +42,7 @@ Protocol (C11): cf_frame_t · CFW v1 codec
   acceptance filters · lock-free ring buffer
 ```
 
-## لایه 1 — پروتکل C11 (protocol/)
+## لایه 1: پروتکل C11 (protocol/)
 
 کتابخانه‌ای قابل حمل و **بدون هیچ وابستگی** که زیربنای مشترک کل پروژه است:
 
@@ -56,9 +56,9 @@ Protocol (C11): cf_frame_t · CFW v1 codec
 
 اجزای پروتکل واحد هستند و مستقل از بقیه پروژه کامپایل می‌شوند؛ تست‌های آن با ctest اجرا می‌شود.
 
-## لایه 2 — موتور C++20 (engine/)
+## لایه 2: موتور C++20 (engine/)
 
-موتور شبیه‌سازی روی لایه پروتکل بنا شده و **همه‌چیز را در نرم‌افزار شبیه‌سازی می‌کند** — هیچ ارتباطی با سخت‌افزار واقعی ندارد. اجزای اصلی (`engine/include/canforge/`):
+موتور شبیه‌سازی روی لایه پروتکل بنا شده و **همه‌چیز را در نرم‌افزار شبیه‌سازی می‌کند** و هیچ ارتباطی با سخت‌افزار واقعی ندارد. اجزای اصلی (`engine/include/canforge/`):
 
 | مؤلفه | نقش |
 |---|---|
@@ -94,9 +94,9 @@ cf_engine_reset();
 ### قطعیت و تطابق بین‌زبانی
 
 - در حالت `step()` زمان‌بندی‌ها `timestamp_ns = now_ms × 1e6` هستند و هیچ داده تصادفی وجود ندارد؛ هر اجرا قابل بازتولید است.
-- ابزار `pattern_dump` (هدف CMake در `engine/tools/`) وکتورهای مرجع چهار الگو را به JSON می‌ریزد (`examples/fixtures/pattern_vectors.json`). موتور fallback پایتونی باید **بایت‌به‌بایت** همان خروجی را بدهد — این فایل مرجع تست‌های تطابق است.
+- ابزار `pattern_dump` (هدف CMake در `engine/tools/`) وکتورهای مرجع چهار الگو را به JSON می‌ریزد (`examples/fixtures/pattern_vectors.json`). موتور fallback پایتونی باید **بایت‌به‌بایت** همان خروجی را بدهد؛ این فایل مرجع تست‌های تطابق است.
 
-## لایه 3 — سرور FastAPI (backend/)
+## لایه 3: سرور FastAPI (backend/)
 
 ساختار بسته `backend/canforge_backend/`:
 
@@ -118,17 +118,17 @@ cf_engine_reset();
 
 جریان یک فریم در سرور: نخ موتور callback را صدا می‌زند → `FrameBridge` آن را به حلقه asyncio منتقل می‌کند → به‌ترتیب به لاگ، آمار، تشخیص (DIDهای پویا) و صف اتصال WebSocket تحویل می‌شود → دسته‌بند هر `ws_batch_ms` (پیش‌فرض 100ms، حداکثر 100 فریم در هر دسته) آن را روی کانال `frames` می‌فرستد.
 
-## لایه 4 — کلاینت‌ها
+## لایه 4: کلاینت‌ها
 
 - **داشبورد وب** (`web/`): React 19 + TypeScript + Vite + Tailwind CSS 4؛ مدیریت حالت با zustand (ذخیره تنظیمات در مرورگر)، نمودارها با Recharts و مسیریابی با react-router. لایه `api/dataSource.ts` یک facade است: هر فراخوانی REST را انجام می‌دهد و در صورت عدم دسترسی backend (یا فعال‌بودن Demo mode) به **موتور دموی قطعی داخل مرورگر** برمی‌گردد و نتیجه را با پرچم `demo` علامت می‌زند.
 - **کلاینت Flutter** (`mobile/flutter/`): Dart + provider؛ `ApiClient` برای REST و `WsService` برای WebSocket با اتصال مجدد backoff نمایی (0.5 تا 15 ثانیه). رمزگشایی سیگنال روی خود دستگاه انجام می‌شود.
 - **کلاینت Kotlin** (`mobile/android/`): Jetpack Compose، پیاده‌سازی مستقل از Flutter که فقط قرارداد backend را می‌شناسد؛ اتصال مجدد backoff نمایی 1 تا 30 ثانیه.
 
-هر دو کلاینت موبایل **حالت Demo ندارند** — فقط داشبورد وب داده دمو تولید می‌کند.
+هر دو کلاینت موبایل **حالت Demo ندارند**؛ فقط داشبورد وب داده دمو تولید می‌کند.
 
 ## دیاگرام‌ها
 
-- [نمای کلی معماری — `../assets/architecture.svg`](../assets/architecture.svg)
+- [نمای کلی معماری](../assets/architecture.svg)
 - دو دیاگرام مکمل (نمای لایه‌ها و نمای جریان داده) در [`../assets/`](../assets/) و مطابق الگوی نام‌گذاری `architecture*.svg` در کنار نمای کلی قرار دارند.
 
 مرجع API: [API_FA.md](API_FA.md) · شرح شبیه‌سازی: [SIMULATION_FA.md](SIMULATION_FA.md) · سیستم سیگنال: [SIGNALS_FA.md](SIGNALS_FA.md)

@@ -1,7 +1,7 @@
 # نصب و راه‌اندازی
 
-> **CANForge — آزمایشگاه شبیه‌سازی، تحلیل و تشخیص شبکه CAN خودرو**
-> کپی‌رایت © ۲۰۲۶ پارسا فتحی — مجوز Apache-2.0
+> **CANForge: آزمایشگاه شبیه‌سازی، تحلیل و تشخیص شبکه CAN خودرو**
+> کپی‌رایت © ۲۰۲۶ پارسا فتحی، مجوز Apache-2.0
 
 این سند نصب پیش‌نیازها، راه‌اندازی تک‌تک بخش‌های CANForge و اجرای تست‌ها را روی **لینوکس**، **macOS** و **ویندوز** شرح می‌دهد. برای معرفی کلی پروژه [README_FA.md](README_FA.md) و برای راهنمای کاربری [USER_GUIDE_FA.md](USER_GUIDE_FA.md) را ببینید.
 
@@ -9,8 +9,8 @@
 
 ## فهرست
 
-- [پیش‌نیازها](#پیش‌نیازها)
-- [نصب پیش‌نیازها روی هر سیستم‌عامل](#نصب-پیش‌نیازها-روی-هر-سیستم-عامل)
+- [پیش‌نیازها](#پیشنیازها)
+- [نصب پیش‌نیازها روی هر سیستم‌عامل](#نصب-پیشنیازها-روی-هر-سیستمعامل)
 - [کلون مخزن](#کلون-مخزن)
 - [لایه پروتکل C (protocol/)](#لایه-پروتکل-c-protocol)
 - [موتور بومی C++ (engine/)](#موتور-بومی-c-engine)
@@ -18,9 +18,9 @@
 - [داشبورد وب React (web/)](#داشبورد-وب-react-web)
 - [کلاینت Flutter (mobile/flutter/)](#کلاینت-flutter-mobileflutter)
 - [کلاینت Kotlin Android (mobile/android/)](#کلاینت-kotlin-android-mobileandroid)
-- [اجرای تست‌ها](#اجرای-تست‌ها)
+- [اجرای تست‌ها](#اجرای-تستها)
 - [متغیرهای محیطی](#متغیرهای-محیطی)
-- [عیب‌یابی رایج](#عیب‌یابی-رایج)
+- [عیب‌یابی رایج](#عیبیابی-رایج)
 
 ---
 
@@ -36,7 +36,7 @@
 | mobile/flutter | Flutter SDK | کانال stable | برای کلاینت Flutter |
 | mobile/android | JDK + Android Studio | JDK 17 + آخرین SDK Android | برای هر دو کلاینت موبایل |
 
-> **نکته:** موتور بومی **اختیاری** است. اگر `libcanforge_engine.so` ساخته نشود، سرور به‌صورت خودکار (در حالت پیش‌فرض `auto`) به موتور pure-Python منتقل می‌شود و همه قابلیت‌ها — با عملکرد کمتر — در دسترس می‌ماند.
+> **نکته:** موتور بومی **اختیاری** است. اگر `libcanforge_engine.so` ساخته نشود، سرور به‌صورت خودکار (در حالت پیش‌فرض `auto`) به موتور pure-Python منتقل می‌شود؛ همه قابلیت‌ها با عملکرد کمتر در دسترس می‌مانند.
 
 ## نصب پیش‌نیازها روی هر سیستم‌عامل
 
@@ -97,8 +97,8 @@ ctest --test-dir engine/build --output-on-failure
 
 خروجی‌های کلیدی:
 
-- `engine/build/libcanforge_engine.so` — کتابخانه‌ای که backend با ctypes بارگذاری می‌کند.
-- `engine/build/pattern_dump` — ابزار CLI برای برداشت وکتورهای مرجع الگوها.
+- `engine/build/libcanforge_engine.so`: کتابخانه‌ای که backend با ctypes بارگذاری می‌کند.
+- `engine/build/pattern_dump`: ابزار CLI برای برداشت وکتورهای مرجع الگوها.
 
 > سرور در مسیرهای `engine/build/libcanforge_engine.so` و کنار بسته backend دنبال کتابخانه می‌گردد؛ با متغیر `CANFORGE_ENGINE_LIB` می‌توانید مسیر صریح بدهید.
 
@@ -178,7 +178,7 @@ ctest --test-dir protocol/build --output-on-failure
 # موتور C++
 ctest --test-dir engine/build --output-on-failure
 
-# backend (pytest) — از ریشه مخزن با venv فعال
+# backend (pytest)؛ از ریشه مخزن با venv فعال
 pytest backend/tests
 
 # بسته analytics (pytest)
@@ -203,7 +203,7 @@ cd mobile/android && ./gradlew test
 | `CANFORGE_HOST` | `127.0.0.1` | آدرس شنیدن سرور |
 | `CANFORGE_PORT` | `8000` | پورت سرور |
 | `CANFORGE_ENGINE_MODE` | `auto` | `auto` \| `native` \| `fallback` |
-| `CANFORGE_ENGINE_LIB` | — | مسیر صریح کتابخانه موتور بومی |
+| `CANFORGE_ENGINE_LIB` | - | مسیر صریح کتابخانه موتور بومی |
 | `CANFORGE_PRESET` | preset داخلی | مسیر فایل JSON پریست (باس‌ها + ECUها) |
 | `CANFORGE_DBC` | DBC داخلی | مسیر فایل JSON پایگاه سیگنال |
 | `CANFORGE_FRAME_BUFFER` | `10000` | ظرفیت بافر حلقوی لاگ (فریم) |
@@ -212,7 +212,7 @@ cd mobile/android && ./gradlew test
 
 ## عیب‌یابی رایج
 
-- **`engine: fallback` در پاسخ health** — کتابخانه بومی پیدا نشد. `engine/build/` را بسازید یا `CANFORGE_ENGINE_LIB` را تنظیم کنید؛ در حالت `native` سرور هنگام نبود کتابخانه با خطا متوقف می‌شود.
-- **داشبورد «Demo» نشان می‌دهد** — backend در دسترس نیست؛ سرور را روی پورت 8000 اجرا کنید یا در Settings حالت Demo را خاموش کنید.
-- **اپ موبایل به backend وصل نمی‌شود** — روی شبیه‌ساز Android از `10.0.2.2` (نه `localhost`) استفاده کنید و مطمئن شوید سرور روی `0.0.0.0` یا IP در دسترس شبکه گوشی می‌شنود.
-- **خطای کامپایل موتور** — نسخه کامپایلر باید C++20 را پشتیبانی کند (GCC ≥ 10 یا Clang ≥ 10 یا MSVC 2022).
+- **`engine: fallback` در پاسخ health:** کتابخانه بومی پیدا نشد. `engine/build/` را بسازید یا `CANFORGE_ENGINE_LIB` را تنظیم کنید؛ در حالت `native` سرور هنگام نبود کتابخانه با خطا متوقف می‌شود.
+- **داشبورد «Demo» نشان می‌دهد:** backend در دسترس نیست؛ سرور را روی پورت 8000 اجرا کنید یا در Settings حالت Demo را خاموش کنید.
+- **اپ موبایل به backend وصل نمی‌شود:** روی شبیه‌ساز Android از `10.0.2.2` (نه `localhost`) استفاده کنید و مطمئن شوید سرور روی `0.0.0.0` یا IP در دسترس شبکه گوشی می‌شنود.
+- **خطای کامپایل موتور:** نسخه کامپایلر باید C++20 را پشتیبانی کند (GCC ≥ 10 یا Clang ≥ 10 یا MSVC 2022).

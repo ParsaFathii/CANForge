@@ -4,14 +4,14 @@
 
 **CANForge — Automotive CAN Bus Simulator, Analyzer & Diagnostics Laboratory**
 
-CANForge is a professional open-source platform for learning, simulating, analyzing and
-testing Controller Area Network (CAN) communication in an educational and engineering
+CANForge is an open-source platform for learning, simulating, analyzing and testing
+Controller Area Network (CAN) communication in an educational and engineering
 environment. It is a **simulation and laboratory tool**: it does not interface with,
 control or manipulate real vehicles.
 
 English | [فارسی](docs/fa/README_FA.md)
 
-- License: [Apache-2.0](LICENSE) — Copyright © 2026 Parsa Fathi
+- License: [Apache-2.0](LICENSE), Copyright © 2026 Parsa Fathi
 - Repository: <https://github.com/ParsaFathii/CANForge>
 - Reporting security issues: [SECURITY.md](SECURITY.md)
 
@@ -21,65 +21,65 @@ English | [فارسی](docs/fa/README_FA.md)
 
 CANForge is an educational CAN bus laboratory built as a small polyglot system: a
 portable C11 protocol layer, a C++20 simulation engine, a Python 3.12 REST/WebSocket
-API, a React web dashboard, a Flutter client and a native Kotlin Android client — all
+API, a React web dashboard, a Flutter client and a native Kotlin Android client, all
 implementing one shared contract.
 
 The platform simulates a synthetic demo vehicle: virtual buses and virtual ECUs
 generate deterministic CAN traffic, a DBC-like signal database decodes frames into
 physical values, sessions can be recorded, exported and replayed, and a UDS-style
 diagnostics layer (identify, read data, read/clear DTCs) operates purely on the
-virtual ECUs. Every value is synthetic — diagnostic trouble codes start with `CF` and
+virtual ECUs. Every value is synthetic: diagnostic trouble codes start with `CF` and
 synthetic VINs start with `CFSIM`, so simulated output can never be confused with
 real-vehicle data.
 
 CANForge is intended for students, educators, hobbyists and engineers who want to
-experiment with CAN concepts — framing, identifiers, bit-level signal encoding, bus
-load, periodic traffic, diagnostics flows — without any hardware.
+experiment with CAN concepts (framing, identifiers, bit-level signal encoding, bus
+load, periodic traffic, diagnostics flows) without any hardware.
 
 ## 2. Why CANForge Exists
 
-Learning CAN properly usually requires one of two things: expensive hardware
-(interfaces, development boards, oscilloscopes) or fragmented tools that each cover
-only a slice of the workflow. CANForge exists to remove both barriers:
+Learning CAN usually requires either expensive hardware (interfaces, development
+boards, oscilloscopes) or a collection of tools that each cover only a slice of the
+workflow. CANForge removes both barriers:
 
-- **A complete laboratory in one repository** — from the bit-level frame model (C),
-  through a simulation engine and API, up to three ready-made clients (web, Flutter,
+- The whole laboratory lives in one repository, from the bit-level frame model in C
+  through the simulation engine and API up to three ready-made clients (web, Flutter,
   Kotlin/Android). Every layer is inspectable and testable on its own.
-- **Deterministic, reproducible experiments** — payload patterns are pure functions
+- Experiments are deterministic and reproducible. Payload patterns are pure functions
   of simulation time, there is no random data anywhere, and the native C++ engine and
-  the pure-Python fallback engine are verified to produce **byte-identical** frames
+  the pure-Python fallback engine are verified to produce byte-identical frames
   against a committed vector file (`examples/fixtures/pattern_vectors.json`).
-- **Educational safety by design** — the simulator is clearly scoped: it talks to
-  virtual buses only, never to a real vehicle. Synthetic `CF*`/`CFSIM*` identifiers
-  make the simulated nature of the data explicit in every client.
-- **Real engineering practices** — cross-language contracts, unit tests per
+- Safety is built into the design: the simulator talks to virtual buses only, never
+  to a real vehicle, and synthetic `CF*`/`CFSIM*` identifiers keep the simulated
+  nature of the data visible in every client.
+- It follows normal engineering practice: cross-language contracts, unit tests per
   component, sanitizers for the native code, CI, and a documented REST/WebSocket API.
 
 ## 3. Features
 
-- **Virtual CAN buses and ECUs** — a demo preset (`demo_vehicle`) with one 500
-  kbit/s bus and four ECUs transmitting periodic traffic with deterministic payload
-  patterns (`counter`, `rpm_sweep`, `toggle`, `speed_profile`).
-- **Frame capture and inspection** — ring-buffer frame log (default 10,000 frames),
-  live frame monitor with CAN-ID and direction filters, single-frame injection.
-- **DBC-like signal decoding** — JSON signal definitions with intel/motorola byte
-  order, signed/unsigned extraction, `physical = raw × scale + offset`, and range
-  checking; decoding is available through the API, on the web dashboard and on-device
-  in the Flutter client.
-- **Live statistics** — frames/s, bytes/s, bus utilization, error frames, per-ID
-  counts and a 1 Hz history (last 600 samples) streamed over WebSocket.
-- **Logging and replay** — export sessions as JSON/CSV/TXT; replay recorded frames
-  with 0.1×–10× speed control and pause/resume/stop.
-- **Simulated diagnostics** — identify, read data by DID, read/clear DTCs against
-  virtual ECUs (educational simulation only; all data synthetic).
-- **Three clients, one API** — React web dashboard, Flutter client (Android +
-  desktop), native Kotlin Android client (Jetpack Compose), all against the same
-  documented REST + WebSocket contract.
-- **Dual engine, one behavior** — a C++20 native engine exposed through a C ABI
+- Virtual CAN buses and ECUs: a demo preset (`demo_vehicle`) with one 500 kbit/s bus
+  and four ECUs transmitting periodic traffic with deterministic payload patterns
+  (`counter`, `rpm_sweep`, `toggle`, `speed_profile`).
+- Frame capture and inspection: ring-buffer frame log (default 10,000 frames), live
+  frame monitor with CAN-ID and direction filters, single-frame injection.
+- DBC-like signal decoding: JSON signal definitions with intel/motorola byte order,
+  signed/unsigned extraction, `physical = raw × scale + offset`, and range checking.
+  Decoding is available through the API, on the web dashboard and on-device in the
+  Flutter client.
+- Live statistics: frames/s, bytes/s, bus utilization, error frames, per-ID counts
+  and a 1 Hz history (last 600 samples) streamed over WebSocket.
+- Logging and replay: export sessions as JSON/CSV/TXT; replay recorded frames with
+  0.1×–10× speed control and pause/resume/stop.
+- Simulated diagnostics: identify, read data by DID, read/clear DTCs against virtual
+  ECUs (educational simulation only; all data synthetic).
+- Three clients, one API: React web dashboard, Flutter client (Android + desktop)
+  and native Kotlin Android client (Jetpack Compose), all against the same documented
+  REST + WebSocket contract.
+- Dual engine, one behavior: a C++20 native engine exposed through a C ABI
   (`libcanforge_engine.so`) with an automatic pure-Python fallback; the active mode
   is reported by the health endpoint.
-- **Cross-language determinism proof** — the `pattern_dump` tool emits reference
-  vectors that the Python fallback must reproduce byte-for-byte.
+- Cross-language determinism proof: the `pattern_dump` tool emits reference vectors
+  that the Python fallback must reproduce byte-for-byte.
 
 ## 4. Architecture
 
@@ -138,7 +138,7 @@ is written to be portable:
 
 | Component | Platforms |
 |---|---|
-| Protocol library & native engine (C/C++) | Any platform with a C11/C++20 compiler and CMake ≥ 3.16 — Linux, macOS, Windows (MSVC/MinGW untested in CI) |
+| Protocol library & native engine (C/C++) | Any platform with a C11/C++20 compiler and CMake ≥ 3.16; Linux, macOS, Windows (MSVC/MinGW untested in CI) |
 | Backend (Python) | Any OS with Python ≥ 3.12 (Linux/macOS/Windows) |
 | Web dashboard | Any modern browser (development server on Node.js ≥ 20.19) |
 | Flutter client | Android, plus Flutter desktop targets (Linux/macOS/Windows) |
@@ -202,8 +202,8 @@ the demo vehicle's CAN traffic stream in.
 
 The Vite dev server proxies `/api` and `/ws` to the backend on port 8000, so no
 further configuration is needed. If the backend is not running, the dashboard
-automatically switches to a clearly-labeled deterministic **demo mode** (amber
-badge) instead of failing.
+automatically switches to a deterministic **demo mode** (amber badge) instead of
+failing.
 
 ## 9. Installation
 
@@ -214,7 +214,7 @@ Check the prerequisites for the components you plan to use:
 | Backend | Python ≥ 3.12 | Install into a virtual environment; dependencies come from `backend/pyproject.toml` (FastAPI, Uvicorn, Pydantic) |
 | Web dashboard | Node.js ≥ 20.19 (or ≥ 22.12) + npm | Vite 8 requirement; the dev environment used Node 24 / npm 11 |
 | Flutter client | Flutter SDK ≥ 3.5 (Dart ≥ 3.5) | Android and/or desktop toolchains enabled |
-| Kotlin client | JDK 17+ and Android SDK (platform 35, build tools) | Gradle 8.9 wrapper is committed — no local Gradle install needed; device/emulator with API 26+ |
+| Kotlin client | JDK 17+ and Android SDK (platform 35, build tools) | Gradle 8.9 wrapper is committed, so no local Gradle install is needed; device/emulator with API 26+ |
 | C protocol / C++ engine | C11 + C++20 compiler (GCC 14 or Clang tested), CMake ≥ 3.16 | `ctest` ships with CMake |
 | Network | Ports 8000 (backend) and 5173 (web dev server) free | The backend binds to `127.0.0.1` by default |
 
@@ -231,11 +231,10 @@ python3 -m venv .venv
 ```
 
 - API base: `http://127.0.0.1:8000` (interactive docs at `/docs` and `/redoc`).
-- Health check: `curl http://localhost:8000/api/v1/health` — reports the active
-  engine mode (`native` when `libcanforge_engine.so` was found, otherwise
-  `fallback`).
+- Health check: `curl http://localhost:8000/api/v1/health` reports the active engine
+  mode (`native` when `libcanforge_engine.so` was found, otherwise `fallback`).
 - CORS is restricted to `localhost`/`127.0.0.1` origins; the server binds to
-  `127.0.0.1` — it is designed for local, single-user use.
+  `127.0.0.1` and is designed for local, single-user use.
 
 The backend reads configuration from environment variables (see
 [.env.example](.env.example) for the documented set):
@@ -265,7 +264,7 @@ npm run dev            # → http://localhost:5173
   `ws://localhost:8000`, so simply start the backend first.
 - **Live mode** is the default: every value shown comes from the backend (REST +
   WebSocket). **Demo mode** is a deterministic in-browser simulation engine used
-  when the backend is unreachable or when you toggle *Demo mode* in Settings — an
+  when the backend is unreachable or when you toggle *Demo mode* in Settings. An
   amber "demo" badge is always shown while it is active, and no random data is used.
 - Other commands: `npm run lint` (oxlint), `npx vitest run` (unit tests),
   `npm run build` (type-check + production build).
@@ -321,13 +320,13 @@ ctest --test-dir engine/build --output-on-failure
 
 Artifacts produced by the engine build:
 
-- `engine/build/libcanforge_engine.so` — the C ABI shared library. The backend's
+- `engine/build/libcanforge_engine.so`: the C ABI shared library. The backend's
   `auto` engine mode discovers it here, so building the engine upgrades the
   backend to `native` mode (verify via `GET /api/v1/health`).
-- `engine/build/pattern_dump` — a small CLI that dumps reference payload vectors
+- `engine/build/pattern_dump`: a small CLI that dumps reference payload vectors
   as JSON. Its committed output lives at
   `examples/fixtures/pattern_vectors.json` and the Python fallback engine is
-  tested to reproduce those bytes exactly:
+  tested to reproduce those bytes:
 
   ```bash
   cmake --build engine/build --target pattern_dump
@@ -348,7 +347,7 @@ ctest --test-dir engine/build-asan --output-on-failure
 
 The bundled preset `demo_vehicle` (see
 [examples/ecus/demo_vehicle.json](examples/ecus/demo_vehicle.json)) defines one
-virtual bus and four virtual ECUs — the default target of
+virtual bus and four virtual ECUs. It is the default target of
 `POST /api/v1/simulation/start`:
 
 | ECU | Base CAN ID | Pattern | Period | DLC |
@@ -370,7 +369,7 @@ in seconds, the deterministic payload patterns are:
 
 The raw values map to physical values through the signal database in
 [Section 16](#16-dbc-like-signal-definitions) (e.g. `EngineRPM` = raw × 0.25 rpm).
-These formulas are identical in the native C++ engine and the Python fallback —
+These formulas are identical in the native C++ engine and the Python fallback,
 verified byte-for-byte against `examples/fixtures/pattern_vectors.json`.
 
 You can also inject ad-hoc frames while a session runs:
@@ -389,8 +388,8 @@ Custom presets can be loaded by pointing `CANFORGE_PRESET` at your own JSON file
 CANForge describes message layouts in a compact JSON format (see
 [examples/dbc/canforge_demo_dbc.json](examples/dbc/canforge_demo_dbc.json), also
 served by `GET /api/v1/signals`). The bundled database `CANForgeDemoVehicle`
-defines four messages — `EngineStatus` (0x100), `TransmissionStatus` (0x200),
-`BodyStatus` (0x300) and `InstrumentCluster` (0x400):
+defines four messages: `EngineStatus` (0x100), `TransmissionStatus` (0x200),
+`BodyStatus` (0x300) and `InstrumentCluster` (0x400).
 
 ```json
 {
@@ -416,15 +415,15 @@ defines four messages — `EngineStatus` (0x100), `TransmissionStatus` (0x200),
 
 Decoding rules:
 
-- **Value extraction** — `physical = raw × scale + offset`, where `raw` is the
+- Value extraction: `physical = raw × scale + offset`, where `raw` is the
   (optionally sign-extended) integer extracted from the payload bits.
-- **Byte order** —
+- Byte order:
   - `intel`: little-endian; `start_bit` counts from the LSB of byte 0 upward,
     bits are contiguous.
   - `motorola`: big-endian byte order with the standard DBC bit numbering;
     `start_bit` is the MSB position and the signal descends within a byte
     (+15 across a byte boundary).
-- **Range check** — when `minimum`/`maximum` are present, each decoded signal is
+- Range check: when `minimum`/`maximum` are present, each decoded signal is
   flagged `in_range` (`minimum ≤ physical ≤ maximum`).
 
 Validation rejects: `bit_length` of 0 or > 64, `start_bit + bit_length` beyond 64
@@ -436,21 +435,21 @@ message name plus per-signal raw/physical values, unit and range flag).
 ## 17. Logging and Replay
 
 Every session's frames are captured into an in-memory ring buffer (default 10,000
-frames — `CANFORGE_FRAME_BUFFER`), and finished sessions are kept in a session
+frames, `CANFORGE_FRAME_BUFFER`), and finished sessions are kept in a session
 registry.
 
-- **Inspect** — `GET /api/v1/logs` returns the buffer occupancy and the session
+- Inspect: `GET /api/v1/logs` returns the buffer occupancy and the session
   list (id, start time, duration, frame count).
-- **Export** — `GET /api/v1/logs/export?format=json|csv|txt&session=current|<id>`
+- Export: `GET /api/v1/logs/export?format=json|csv|txt&session=current|<id>`
   returns the export as downloadable content with a suggested filename
   (`canforge_session_<id>.<ext>`); the web, Flutter and Android clients turn this
   into a file download.
-- **Replay** — `POST /api/v1/simulation/replay` with
+- Replay: `POST /api/v1/simulation/replay` with
   `{"source":"sample"|"session","speed":1.0}` re-injects recorded frames with their
   original timing divided by the speed factor (0.1×–10×). The `sample` source uses
   `examples/logs/demo_session.json` when present and the current ring buffer
   otherwise; `session` targets a stored session (latest by default).
-- **Control** — `POST /api/v1/simulation/replay/control` with
+- Control: `POST /api/v1/simulation/replay/control` with
   `{"action":"pause"|"resume"|"stop"}` and an optional `speed` update; the response
   reports the resulting state (`running`/`paused`/`stopped`).
 
@@ -469,8 +468,8 @@ DTCs:
 | Service | Behavior |
 |---|---|
 | `identify` | Returns the ECU's simulated identity: name, part number (`CFG-ENG-01`), serial (`CF-SIM-0001`) and synthetic VIN (`CFSIM2026ENG0001`). |
-| `read_data` | Reads a DID (required). Static DIDs `0xF190` (synthetic VIN), `0xF195` (part number) and `0xF197` (serial number) are supported by every demo ECU; dynamic DIDs return live decoded values — `0x2101` = `EngineRPM` on `EngineECU`, `0x2102` = `VehicleSpeed` on `InstrumentClusterECU`. Unknown DIDs are rejected. |
-| `read_dtc` | Returns the ECU's simulated trouble codes with status and description, e.g. `CF101` *active* — "Simulated: coolant temperature above threshold" (EngineECU: CF101/CF102; TransmissionECU: CF201; BodyECU: CF301/CF302; InstrumentClusterECU: CF401). |
+| `read_data` | Reads a DID (required). Static DIDs `0xF190` (synthetic VIN), `0xF195` (part number) and `0xF197` (serial number) are supported by every demo ECU; dynamic DIDs return live decoded values: `0x2101` = `EngineRPM` on `EngineECU`, `0x2102` = `VehicleSpeed` on `InstrumentClusterECU`. Unknown DIDs are rejected. |
+| `read_dtc` | Returns the ECU's simulated trouble codes with status and description, e.g. `CF101` *active*: "Simulated: coolant temperature above threshold" (EngineECU: CF101/CF102; TransmissionECU: CF201; BodyECU: CF301/CF302; InstrumentClusterECU: CF401). |
 | `clear` (separate endpoint) | Clears all stored DTCs of the ECU and reports `cleared`/`remaining` counts. |
 
 The diagnostics screens in all three clients surface these responses together with
@@ -479,7 +478,7 @@ a permanent "synthetic data only" notice.
 ## 19. API Documentation
 
 Base URL: `http://localhost:8000`. All responses are JSON; FastAPI's default error
-format (`{"detail": ...}`) applies — 422 for validation errors, 400 for semantic
+format (`{"detail": ...}`) applies: 422 for validation errors, 400 for semantic
 errors (unknown bus/ECU/DID, …), 409 for conflicting state (e.g. starting a second
 session).
 
@@ -507,15 +506,15 @@ session).
 
 ### WebSocket
 
-`ws://localhost:8000/ws` — clients send
+`ws://localhost:8000/ws`. Clients send
 `{"type":"subscribe","channels":["frames","statistics","ecu_status"]}`,
 `{"type":"unsubscribe","channels":[...]}` or `{"type":"ping"}`. The server pushes:
 
-- `frames` — batched frame arrays (~100 ms, max 100 frames per batch; oldest frames
+- `frames`: batched frame arrays (~100 ms, max 100 frames per batch; oldest frames
   are dropped per client if it cannot keep up),
-- `statistics` — a statistics snapshot every second,
-- `ecu_status` — ECU status/counters every second,
-- `status` — connection/engine/simulation status on connect and on changes,
+- `statistics`: a statistics snapshot every second,
+- `ecu_status`: ECU status/counters every second,
+- `status`: connection/engine/simulation status on connect and on changes,
 - `pong` replies to `ping` (plus `subscribed`/`unsubscribed`/`error` acknowledgements).
 
 ### Interactive docs
@@ -529,69 +528,69 @@ FastAPI's auto-generated documentation is available at
 ### Dashboard
 
 ![CANForge web dashboard](docs/assets/dashboard.png)
-*Dashboard — live KPIs (frames/s, total frames, active ECUs, bus utilization) with simulation start/stop control.*
+*Dashboard: live KPIs (frames/s, total frames, active ECUs, bus utilization) with simulation start/stop control.*
 
 ### CAN Monitor
 
 ![Live CAN frame monitor](docs/assets/can-monitor.png)
-*CAN Monitor — live frame stream with hex/decimal IDs, direction badges, DLC and payload, with CAN-ID and TX/RX filters.*
+*CAN Monitor: live frame stream with hex/decimal IDs, direction badges, DLC and payload, with CAN-ID and TX/RX filters.*
 
 ### Frame Explorer
 
 ![Frame explorer](docs/assets/frame-explorer.png)
-*Frame Explorer — frame history with filters and raw hex payload details.*
+*Frame Explorer: frame history with filters and raw hex payload details.*
 
 ### Signal View
 
 ![Signal decoding view](docs/assets/signal-view.png)
-*Signal View — raw payloads decoded into physical values with units and in-range/out-of-range checks.*
+*Signal View: raw payloads decoded into physical values with units and in-range/out-of-range checks.*
 
 ### ECU Monitor
 
 ![ECU monitor](docs/assets/ecu-monitor.png)
-*ECU Monitor — per-ECU online status, TX/RX counters and periodic message definitions.*
+*ECU Monitor: per-ECU online status, TX/RX counters and periodic message definitions.*
 
 ### Replay
 
 ![Session replay](docs/assets/replay.png)
-*Replay — recorded sessions re-injected with 0.1×–10× speed and pause/resume/stop control.*
+*Replay: recorded sessions re-injected with 0.1×–10× speed and pause/resume/stop control.*
 
 ### Diagnostics
 
 ![Simulated diagnostics](docs/assets/diagnostics.png)
-*Diagnostics — simulated identify / read-data / read-DTC flows against virtual ECUs (synthetic `CF*`/`CFSIM*` data only).*
+*Diagnostics: simulated identify / read-data / read-DTC flows against virtual ECUs (synthetic `CF*`/`CFSIM*` data only).*
 
 ### Statistics
 
 ![Bus statistics](docs/assets/statistics.png)
-*Statistics — frames/s and bytes/s history, bus utilization and per-CAN-ID frame counts.*
+*Statistics: frames/s and bytes/s history, bus utilization and per-CAN-ID frame counts.*
 
 ### Logs
 
 ![Log export](docs/assets/logs.png)
-*Logs — ring-buffer occupancy, session registry and JSON/CSV/TXT export.*
+*Logs: ring-buffer occupancy, session registry and JSON/CSV/TXT export.*
 
 ### Architecture diagrams
 
 ![High-level architecture diagram](docs/assets/architecture.svg)
-*High-level architecture — from the C protocol layer up to the API and the three clients.*
+*High-level architecture: the C protocol layer, the engine, the API and the three clients.*
 
 ![Frame flow diagram](docs/assets/architecture-frame-flow.svg)
-*Frame flow — how a frame travels from a virtual ECU through the engine, backend and WebSocket into the clients.*
+*Frame flow: how a frame travels from a virtual ECU through the engine, backend and WebSocket into the clients.*
 
 ![Communication model diagram](docs/assets/architecture-communication.svg)
-*Communication model — REST endpoints and WebSocket channels between backend and clients.*
+*Communication model: REST endpoints and WebSocket channels between backend and clients.*
 
 ## 21. Security
 
 See [SECURITY.md](SECURITY.md) for the full policy. In short:
 
-- CANForge is an **educational simulator** — it does not interface with physical
+- CANForge is an **educational simulator**: it does not interface with physical
   vehicles and must not be used to bypass safety controls or manipulate real
   vehicles. Virtual ECUs and diagnostic services are simulations only.
 - The backend is designed for local use: it binds to `127.0.0.1`, exposes no
   authentication surface, and allows CORS only for `localhost`/`127.0.0.1` origins.
-- No credentials are needed to run CANForge; never commit secrets or tokens — the
+- No credentials are needed to run CANForge; never commit secrets or tokens. The
   repository documents configuration through the [.env.example](.env.example)
   pattern.
 - Report vulnerabilities privately via GitHub security advisories (see
@@ -633,51 +632,50 @@ You may obtain a copy of the License at
 
 Realistic directions for future releases (no promises, no timeline):
 
-- **Hardware CAN interface adapters** — optional SocketCAN/USB adapter support
-  behind the same engine abstraction, keeping the educational simulation the
-  default and the hardware path explicitly opt-in.
-- **CAN FD support** — 64-byte payloads, BRS/ESI flags and the corresponding
+- Hardware CAN interface adapters: optional SocketCAN/USB adapter support behind
+  the same engine abstraction, keeping the educational simulation the default and
+  the hardware path explicitly opt-in.
+- CAN FD support: 64-byte payloads, BRS/ESI flags and the corresponding
   engine/codec/clients updates.
-- **J1939-style transport demo** — a multi-frame transport protocol demonstration
+- J1939-style transport demo: a multi-frame transport protocol demonstration
   (long-payload segmentation) with PGN/SPN-style addressing for teaching purposes.
-- **DBC file import/export** — converting between CANForge's JSON signal database
-  and the classic Vector `.dbc` format.
-- **Session sharing** — exporting/sharing complete simulation sessions (preset +
-  log + signal database) so classrooms can distribute reproducible exercises.
+- DBC file import/export: converting between CANForge's JSON signal database and
+  the classic Vector `.dbc` format.
+- Session sharing: exporting/sharing complete simulation sessions (preset + log +
+  signal database) so classrooms can distribute reproducible exercises.
 
 ## 26. Contributing
 
-Contributions are welcome! Read [CONTRIBUTING.md](CONTRIBUTING.md) for the
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the
 development setup per component, coding standards, testing requirements, commit
 conventions and the pull-request checklist, and
 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for our community standards.
 
 ## 27. Known Limitations
 
-Honest, verified limits of the current release:
+Verified limits of the current release:
 
-- **Simulation only** — there is no support for physical CAN hardware of any kind;
-  all buses, ECUs and frames exist purely in software.
-- **Educational diagnostics** — the diagnostics services are simulations of virtual
+- Simulation only: there is no support for physical CAN hardware of any kind; all
+  buses, ECUs and frames exist purely in software.
+- Educational diagnostics: the diagnostics services are simulations of virtual
   ECUs with synthetic data (`CF*` DTC codes, `CFSIM*` VINs). This is not a UDS
   implementation against real hardware and cannot interact with real vehicles.
-- **Mobile clients are not emulator-tested in the primary development
-  environment** — the Flutter and Kotlin clients are validated through static
-  analysis, unit tests and CI rather than on running emulators/devices.
-- **Native engine binding requires the shared library** — the C++ engine is used
-  only after `cmake` builds `libcanforge_engine.so`; otherwise the backend
-  transparently falls back to the pure-Python engine (reported by
-  `GET /api/v1/health`). `CANFORGE_ENGINE_MODE=native` makes the missing library a
-  hard failure instead.
-- **Single simulation session** — only one session can run at a time; a second
+- Mobile clients are not emulator-tested in the primary development environment:
+  the Flutter and Kotlin clients are validated through static analysis, unit
+  tests and CI rather than on running emulators/devices.
+- Native engine binding requires the shared library: the C++ engine is used only
+  after `cmake` builds `libcanforge_engine.so`; otherwise the backend transparently
+  falls back to the pure-Python engine (reported by `GET /api/v1/health`).
+  `CANFORGE_ENGINE_MODE=native` makes the missing library a hard failure instead.
+- Single simulation session: only one session can run at a time; a second
   `simulation/start` returns `409 Conflict`.
-- **In-memory logging only** — frames are kept in a ring buffer (default 10,000)
-  and exported on demand; there is no persistent database.
-- **Single-user, local design** — no authentication and no TLS; the backend binds
+- In-memory logging only: frames are kept in a ring buffer (default 10,000) and
+  exported on demand; there is no persistent database.
+- Single-user, local design: no authentication and no TLS; the backend binds
   to `127.0.0.1` and permits CORS only for local origins. Do not expose it to
   untrusted networks.
-- **Signal layouts** — contiguous bit layouts in intel or motorola numbering are
+- Signal layouts: contiguous bit layouts in intel or motorola numbering are
   supported; non-contiguous or multiplexed signals (occasionally found in real DBC
   databases) are not, and classic `.dbc` files are not imported (see the roadmap).
-- **Classic CAN only** — frames carry 0–8 byte payloads (CAN 2.0A/B); CAN FD is
-  not supported yet.
+- Classic CAN only: frames carry 0–8 byte payloads (CAN 2.0A/B); CAN FD is not
+  supported yet.

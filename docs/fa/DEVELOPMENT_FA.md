@@ -1,7 +1,7 @@
 # راهنمای توسعه‌دهنده
 
-> **CANForge — آزمایشگاه شبیه‌سازی، تحلیل و تشخیص شبکه CAN خودرو**
-> کپی‌رایت © ۲۰۲۶ پارسا فتحی — مجوز Apache-2.0
+> **CANForge: آزمایشگاه شبیه‌سازی، تحلیل و تشخیص شبکه CAN خودرو**
+> کپی‌رایت © ۲۰۲۶ پارسا فتحی، مجوز Apache-2.0
 
 این سند برای کسانی است که می‌خواهند در توسعه CANForge مشارکت کنند یا کد آن را مطالعه و تغییر دهند: نقشه مخزن، اجرای تست‌ها، ابزارهای کیفیت، قواعد کدنویسی و جریان کار.
 
@@ -25,7 +25,7 @@
 CANForge/
 ├── LICENSE  NOTICE  README.md  .env.example  .gitignore
 ├── THIRD_PARTY_NOTICES.md  SECURITY.md  CONTRIBUTING.md
-├── protocol/            # لایه پروتکل C11 — کتابخانه مستقل CMake
+├── protocol/            # لایه پروتکل C11؛ کتابخانه مستقل CMake
 │   ├── include/canforge/    # frame.h codec.h filter.h ringbuffer.h canforge.h
 │   ├── src/ tests/
 │   └── README.md
@@ -33,7 +33,7 @@ CANForge/
 │   ├── include/canforge/    # 12 سرآیند (can_bus, virtual_ecu, signal_codec, ...)
 │   ├── src/ tests/ tools/
 │   └── README.md
-├── backend/             # سرور FastAPI — pyproject.toml و تست‌های pytest
+├── backend/             # سرور FastAPI؛ pyproject.toml و تست‌های pytest
 │   ├── canforge_backend/
 │   │   ├── api/ (routes.py)     # همه endpointهای REST
 │   │   ├── ws/ (endpoint, manager)
@@ -45,7 +45,7 @@ CANForge/
 ├── analytics/           # بسته تحلیل داده Python + CLI + تست‌های pytest
 ├── web/                 # داشبورد React 19 + Vite + TypeScript + Tailwind 4
 │   └── src/{pages, components, api, ws, store, demo, hooks, utils}
-├── mobile/flutter/      # کلاینت Flutter (Android + دسکتاپ) — 9 صفحه
+├── mobile/flutter/      # کلاینت Flutter (Android + دسکتاپ)؛ 9 صفحه
 ├── mobile/android/      # کلاینت بومی Kotlin + Jetpack Compose + تست‌های Gradle
 ├── docs/                # assets/ (دیاگرام‌ها) و fa/ (مستندات فارسی)
 ├── examples/            # dbc/ ecus/ logs/ fixtures/ scripts/
@@ -81,7 +81,7 @@ cmake --build engine/build-asan -j2
 ctest --test-dir engine/build-asan --output-on-failure
 ```
 
-بازتولید وکتورهای مرجع الگوها (پس از هر تغییر در فرمول‌ها — الزامی):
+بازتولید وکتورهای مرجع الگوها (پس از هر تغییر در فرمول‌ها الزامی است):
 
 ```bash
 ./engine/build/pattern_dump > examples/fixtures/pattern_vectors.json
@@ -155,11 +155,11 @@ cd mobile/android
 # SPDX-License-Identifier: Apache-2.0
 ```
 
-2. **زبان:** کامنت‌ها، شناسه‌ها و مستندات **انگلیسی** — تنها استثناء `docs/fa/**` است که فارسی است.
+2. **زبان:** کامنت‌ها، شناسه‌ها و مستندات **انگلیسی**؛ تنها استثناء `docs/fa/**` است که فارسی است.
 3. **ماهیت آموزشی:** هیچ بخشی از پروژه نباید به کنترل یا اتصال به خودروی واقعی اشاره یا امکان آن را القا کند؛ کدهای DTC مصنوعی با `CF` و VINها با `CFSIM` شروع می‌شوند.
 4. **قطعیت:** هیچ داده تصادفی در مسیرهای تولیدی مجاز نیست؛ خروجی‌های demo باید seed‌شده و قطعی باشند.
 5. **قراردادها را نشکنید:** قرارداد REST/WebSocket و C ABI و فرمول الگوها مرز سازگاری بین اجزاست؛ تغییرشان نیازمند هماهنگی و به‌روزرسانی تست‌های تطابق است.
-6. **داده نمونه:** همه داده‌های نمونه باید اصلی/مصنوعی باشند — داده دارای حق نشر شخص ثالث ممنوع.
+6. **داده نمونه:** همه داده‌های نمونه باید اصلی/مصنوعی باشند؛ داده دارای حق نشر شخص ثالث ممنوع.
 
 ## قرارداد commit (Conventional Commits)
 
@@ -189,7 +189,7 @@ chore: initialize CANForge repository
 
 ## مرور CI (پنج ورک‌فلو GitHub Actions)
 
-زیر پوشه `.github/workflows/` پنج ورک‌فلو CI تعریف شده که هر کدام یک مجموعه‌مؤلفه را روی هر push/PR می‌سازد و می‌آزماید:
+زیر پوشه `.github/workflows/` پنج ورک‌فلو CI تعریف شده که هر کدام یک بخش از پروژه را روی هر push/PR می‌سازد و آزمایش می‌کند:
 
 | ورک‌فلو | حوزه | کارهای اصلی |
 |---|---|---|
@@ -199,6 +199,6 @@ chore: initialize CANForge repository
 | web | داشبورد React | npm install + oxlint + vitest + بیلد تولیدی (tsc + vite build) |
 | mobile | کلاینت‌های موبایل | flutter analyze + flutter test و تست‌های واحد Gradle کلاینت Kotlin |
 
-CI علاوه بر build/test، سلامت قراردادها را هم محک می‌زند — به‌ویژه تطابق خروجی موتور fallback پایتونی با وکتورهای مرجع الگوها (`examples/fixtures/pattern_vectors.json`) که سازگاری پیاده‌سازی‌های C++ و Python را تضمین می‌کند.
+CI علاوه بر build/test، سلامت قراردادها را هم محک می‌زند؛ به‌ویژه تطابق خروجی موتور fallback پایتونی با وکتورهای مرجع الگوها (`examples/fixtures/pattern_vectors.json`) که سازگاری پیاده‌سازی‌های C++ و Python را تضمین می‌کند.
 
 مستندات مرتبط: [ARCHITECTURE_FA.md](ARCHITECTURE_FA.md) · [INSTALLATION_FA.md](INSTALLATION_FA.md) · [COPYRIGHT_FA.md](COPYRIGHT_FA.md)

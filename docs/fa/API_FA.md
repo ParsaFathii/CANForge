@@ -1,15 +1,15 @@
 # مرجع REST API و WebSocket
 
-> **CANForge — آزمایشگاه شبیه‌سازی، تحلیل و تشخیص شبکه CAN خودرو**
-> کپی‌رایت © ۲۰۲۶ پارسا فتحی — مجوز Apache-2.0
+> **CANForge: آزمایشگاه شبیه‌سازی، تحلیل و تشخیص شبکه CAN خودرو**
+> کپی‌رایت © ۲۰۲۶ پارسا فتحی، مجوز Apache-2.0
 
-سرور CANForge (FastAPI) روی `http://localhost:8000` گوش می‌دهد. همه پاسخ‌ها JSON هستند و همه endpointها زیر پیشوند `/api/v1` قرار دارند. این سند دقیقاً همان چیزی را شرح می‌دهد که در `backend/canforge_backend/api/routes.py` پیاده‌سازی شده است.
+سرور CANForge (FastAPI) روی `http://localhost:8000` گوش می‌دهد. همه پاسخ‌ها JSON هستند و همه endpointها زیر پیشوند `/api/v1` قرار دارند. این سند همان چیزی را شرح می‌دهد که در `backend/canforge_backend/api/routes.py` پیاده‌سازی شده است.
 
 ---
 
 ## فهرست
 
-- [قالب‌های پایه](#قالب‌های-پایه)
+- [قالب‌های پایه](#قالبهای-پایه)
 - [جدول کامل endpointها](#جدول-کامل-endpointها)
 - [جزئیات و قیدها](#جزئیات-و-قیدها)
 - [پروتکل WebSocket](#پروتکل-websocket)
@@ -20,7 +20,7 @@
 
 ## قالب‌های پایه
 
-**FRAME** — واحد پایه فریم در همه پاسخ‌ها:
+**FRAME**: واحد پایه فریم در همه پاسخ‌ها:
 
 ```json
 {
@@ -38,9 +38,9 @@
 ```
 
 - `timestamp`: ثانیه اعشاری (epoch یونیکس با دقت میلی‌ثانیه)
-- `data`: آرایه‌ای به طول `dlc`؛ `data_hex`: هگز بزرگ جدا شده با فاصله
+- `data`: آرایه‌ای به طول `dlc`؛ `data_hex`: همان بایت‌ها به‌صورت هگز بزرگ که با فاصله از هم جدا شده‌اند
 
-**MESSAGE / SIGNAL** — تعریف پیام و سیگنال DBC-like:
+**MESSAGE / SIGNAL**: تعریف پیام و سیگنال DBC-like:
 
 ```json
 {"can_id": 256, "name": "EngineStatus", "length": 8, "signals": [
@@ -56,22 +56,22 @@
 
 | متد | مسیر | ورودی | شکل پاسخ |
 |---|---|---|---|
-| GET | `/api/v1/health` | — | `{"status":"ok","version":"1.0.0","engine":{"mode":"native"\|"fallback"},"uptime_s":12.3}` |
-| GET | `/api/v1/config` | — | `{"version":"1.0.0","engine":{"mode_setting":"auto"},"defaults":{"preset":"demo_vehicle"},"limits":{"frame_buffer":10000,"ws_batch_ms":100}}` |
-| GET | `/api/v1/buses` | — | `{"buses":[{"name":"sim_bus_1","bitrate":500000,"ecu_count":4,"frame_count":1234,"status":"running"\|"idle"}]}` |
-| GET | `/api/v1/ecus` | — | `{"ecus":[{"name":"EngineECU","bus":"sim_bus_1","base_can_id":"0x100","tx_count":10,"rx_count":0,"status":"online","periodic_messages":[{"can_id":256,"dlc":8,"period_ms":10,"pattern":"rpm_sweep"}]}]}` |
-| GET | `/api/v1/frames` | query: `limit` (1..1000، پیش‌فرض 200)، `can_id` (int)، `direction` (`tx`\|`rx`) | `{"frames":[FRAME,...],"total":1234,"returned":200}` — از جدیدترین |
+| GET | `/api/v1/health` | - | `{"status":"ok","version":"1.0.0","engine":{"mode":"native"\|"fallback"},"uptime_s":12.3}` |
+| GET | `/api/v1/config` | - | `{"version":"1.0.0","engine":{"mode_setting":"auto"},"defaults":{"preset":"demo_vehicle"},"limits":{"frame_buffer":10000,"ws_batch_ms":100}}` |
+| GET | `/api/v1/buses` | - | `{"buses":[{"name":"sim_bus_1","bitrate":500000,"ecu_count":4,"frame_count":1234,"status":"running"\|"idle"}]}` |
+| GET | `/api/v1/ecus` | - | `{"ecus":[{"name":"EngineECU","bus":"sim_bus_1","base_can_id":"0x100","tx_count":10,"rx_count":0,"status":"online","periodic_messages":[{"can_id":256,"dlc":8,"period_ms":10,"pattern":"rpm_sweep"}]}]}` |
+| GET | `/api/v1/frames` | query: `limit` (1..1000، پیش‌فرض 200)، `can_id` (int)، `direction` (`tx`\|`rx`) | `{"frames":[FRAME,...],"total":1234,"returned":200}`؛ از جدیدترین |
 | POST | `/api/v1/frames` | body: `{"bus":"sim_bus_1","can_id":256,"dlc":3,"data":[1,2,3],"extended":false,"direction":"tx"}` | **202** `{"accepted":true,"frame":FRAME}` |
-| GET | `/api/v1/signals` | — | `{"database":{"namespace":"CANForgeDemoVehicle","messages":[MESSAGE,...]}}` |
-| POST | `/api/v1/signals/decode` | body: `{"can_id":256,"data":[...]}` | `{"message":"EngineStatus","signals":[{"name":"EngineRPM","raw_value":4000,"physical_value":1000.0,"unit":"rpm","in_range":true}]}` — شناسه ناشناخته → 400 |
-| GET | `/api/v1/statistics` | — | `{"total_frames":1234,"frames_per_second":98.7,"bytes_per_second":987.0,"bus_utilization_pct":0.16,"error_frames":0,"active_ecu_count":4,"uptime_s":12.5,"per_id_counts":{"0x100":310},"history":[{"t":1.0,"fps":99.1,"bytes_per_second":991.0}]}` |
-| GET | `/api/v1/logs` | — | `{"current_buffer_frames":5000,"sessions":[{"session_id":"...","started_at":...,"duration_s":...,"total_frames":...}]}` |
+| GET | `/api/v1/signals` | - | `{"database":{"namespace":"CANForgeDemoVehicle","messages":[MESSAGE,...]}}` |
+| POST | `/api/v1/signals/decode` | body: `{"can_id":256,"data":[...]}` | `{"message":"EngineStatus","signals":[{"name":"EngineRPM","raw_value":4000,"physical_value":1000.0,"unit":"rpm","in_range":true}]}`؛ شناسه ناشناخته → 400 |
+| GET | `/api/v1/statistics` | - | `{"total_frames":1234,"frames_per_second":98.7,"bytes_per_second":987.0,"bus_utilization_pct":0.16,"error_frames":0,"active_ecu_count":4,"uptime_s":12.5,"per_id_counts":{"0x100":310},"history":[{"t":1.0,"fps":99.1,"bytes_per_second":991.0}]}` |
+| GET | `/api/v1/logs` | - | `{"current_buffer_frames":5000,"sessions":[{"session_id":"...","started_at":...,"duration_s":...,"total_frames":...}]}` |
 | GET | `/api/v1/logs/export` | query: `format`=`json`\|`csv`\|`txt`، `session`=`current`\|\<id\> | `{"format":"csv","filename":"canforge_session_<id>.csv","content":"...","frame_count":500}` |
 | POST | `/api/v1/simulation/start` | body: `{}` یا `{"preset":"demo_vehicle"}` | `{"started":true,"session_id":"<uuid>","preset":"demo_vehicle","engine_mode":"native"}` |
-| POST | `/api/v1/simulation/stop` | — | `{"stopped":true,"summary":{"duration_s":10.0,"total_frames":987,"avg_frames_per_second":98.7}}` |
+| POST | `/api/v1/simulation/stop` | - | `{"stopped":true,"summary":{"duration_s":10.0,"total_frames":987,"avg_frames_per_second":98.7}}` |
 | POST | `/api/v1/simulation/replay` | body: `{"source":"sample"\|"session","speed":1.0}` (سرعت 0.1 تا 10) | `{"started":true,"replay_id":"...","frame_count":500,"speed":1.0}` |
 | POST | `/api/v1/simulation/replay/control` | body: `{"action":"pause"\|"resume"\|"stop","speed":2.0}` (سرعت اختیاری) | `{"ok":true,"state":"paused"\|"running"\|"stopped"}` |
-| POST | `/api/v1/diagnostics/read` | body: `{"ecu":"EngineECU","service":"identify"\|"read_data"\|"read_dtc","did":"0xF190"}` (`did` برای read_data الزامی است) | بسته به خدمت — [DIAGNOSTICS_FA.md](DIAGNOSTICS_FA.md) |
+| POST | `/api/v1/diagnostics/read` | body: `{"ecu":"EngineECU","service":"identify"\|"read_data"\|"read_dtc","did":"0xF190"}` (`did` برای read_data الزامی است) | بسته به خدمت؛ ر.ک. [DIAGNOSTICS_FA.md](DIAGNOSTICS_FA.md) |
 | POST | `/api/v1/diagnostics/clear` | body: `{"ecu":"EngineECU"}` | `{"ecu":"EngineECU","cleared":2,"remaining":0}` |
 
 ## جزئیات و قیدها
@@ -101,10 +101,10 @@
 | کانال | محتوا | نرخ ارسال |
 |---|---|---|
 | `frames` | `{"channel":"frames","data":[FRAME,...]}` | دسته‌ای هر ~100ms (قابل تنظیم با `CANFORGE_WS_BATCH_MS`)، حداکثر 100 فریم در هر دسته؛ برای کلاینت کند، قدیمی‌ترین‌ها حذف می‌شوند |
-| `statistics` | `{"channel":"statistics","data":{...}}` — همان `GET /statistics` | هر 1 ثانیه |
+| `statistics` | `{"channel":"statistics","data":{...}}`؛ همان `GET /statistics` | هر 1 ثانیه |
 | `ecu_status` | `{"channel":"ecu_status","data":[{"name":"EngineECU","bus":"sim_bus_1","status":"online","tx_count":10,"rx_count":0}]}` | هر 1 ثانیه |
 | `status` | `{"channel":"status","data":{"connected":true,"engine_mode":"native","simulation_running":true}}` | هنگام اتصال و هنگام تغییر وضعیت |
-| — | `{"type":"pong"}` | پاسخ `ping` |
+| - | `{"type":"pong"}` | پاسخ `ping` |
 
 اشتراک پیش‌فرض هیچ کانالی فعال نیست؛ کلاینت باید صریحاً `subscribe` بفرستد.
 
@@ -155,7 +155,7 @@ curl -X POST http://localhost:8000/api/v1/simulation/stop
 
 از آنجا که سرور با FastAPI ساخته شده، مستندات تعاملی به‌صورت خودکار تولید می‌شود:
 
-- **Swagger UI:** `http://localhost:8000/docs` — آزمایش تعاملی همه endpointها
-- **ReDoc:** `http://localhost:8000/redoc` — مستندات مرجع خوانا
+- **Swagger UI:** `http://localhost:8000/docs`؛ آزمایش تعاملی همه endpointها
+- **ReDoc:** `http://localhost:8000/redoc`؛ مستندات مرجع خوانا
 
 مستندات مرتبط: [ARCHITECTURE_FA.md](ARCHITECTURE_FA.md) · [SIMULATION_FA.md](SIMULATION_FA.md) · [DIAGNOSTICS_FA.md](DIAGNOSTICS_FA.md)

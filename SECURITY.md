@@ -2,15 +2,14 @@
 
 # Security Policy
 
-CANForge takes the security of its code and the safety of its users seriously.
-This page explains what is supported, how to report problems, and — most
-importantly — the safety boundary that applies to every use of this software.
+This page covers supported versions, how to report a vulnerability, and the safety
+boundary that applies to every use of this software.
 
 ## Supported Versions
 
 | Version | Supported |
 |---|---|
-| 1.0.x | ✅ Yes — the actively maintained line on `main` |
+| 1.0.x | Yes: the actively maintained line on `main` |
 
 Pre-release or feature branches are not supported. Please verify the issue against
 the latest commit on `main` before reporting.
@@ -41,11 +40,11 @@ reasonable window to fix and coordinate disclosure before publishing anything.
 
 - CANForge **needs no credentials to run**. The backend is configured entirely
   through `CANFORGE_*` environment variables documented in
-  [.env.example](.env.example) — none of which are secrets.
+  [.env.example](.env.example), none of which are secrets.
 - Never commit API tokens, passwords, keys or personal data to this repository,
   including inside logs, screenshots and test fixtures. If a secret has been
-  committed accidentally, contact the maintainer via a private security advisory
-  — do not simply open a PR that deletes the line.
+  committed accidentally, contact the maintainer via a private security advisory;
+  do not simply open a PR that deletes the line.
 - If you extend CANForge with something that needs credentials, keep them in your
   environment (for example a local `.env` file that is never committed) and follow
   the `.env.example` pattern when documenting.
@@ -54,7 +53,7 @@ reasonable window to fix and coordinate disclosure before publishing anything.
 
 ## Scope
 
-In scope: anything shipped in this repository — the C/C++ protocol and engine
+In scope is anything shipped in this repository: the C/C++ protocol and engine
 code, the Python backend and analytics package, the web/Flutter/Android clients,
 build scripts, CI configuration and documentation.
 
@@ -62,7 +61,7 @@ Out of scope: attacks requiring physical access to a reviewer's machine, social
 engineering, volumetric denial of service against the project's GitHub presence,
 and reports from automated scanners that do not include a demonstrable impact.
 
-## Safety Boundary — Read This First
+## Safety Boundary (Read This First)
 
 CANForge is an **educational simulator**. Its safety model is a deliberate design
 decision, not a missing feature:
@@ -73,9 +72,9 @@ decision, not a missing feature:
 - **It must not be used to bypass safety controls or manipulate real vehicles.**
   Connecting this software to a vehicle's systems, or using it to develop tooling
   intended for unauthorized vehicle access, is a misuse of the project and outside
-  everything we can and will support.
+  the project's support.
 - **Diagnostics are simulations.** The identify / read-data / read-DTC services
-  operate on virtual ECUs with entirely synthetic data — DTC codes start with
+  operate on virtual ECUs with entirely synthetic data: DTC codes start with
   `CF` and synthetic VINs start with `CFSIM`, so they cannot be confused with real
   vehicle data.
 - **Local-first deployment.** The backend binds to `127.0.0.1` by default, offers
@@ -85,10 +84,10 @@ decision, not a missing feature:
 - **No fleet/production claims.** Nothing in CANForge is validated for, or
   intended for, use in production vehicle engineering.
 
-If you believe you have found a way this safety boundary could be weakened — for
-example, code paths that could reach physical hardware — please report it through
+If you believe you have found a way this safety boundary could be weakened (for
+example, code paths that could reach physical hardware), please report it through
 the private security advisory channel above.
 
 ---
 
-Copyright © 2026 Parsa Fathi — Apache-2.0. See [LICENSE](LICENSE).
+Copyright © 2026 Parsa Fathi, Apache-2.0. See [LICENSE](LICENSE).
